@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@db/*": ["./db/*"]
+      "@db/*": ["./db/*"],
+      "@brain/*": ["./brain-bridge/*"]
     }
   },
   "include": [

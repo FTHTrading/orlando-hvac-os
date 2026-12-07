@@ -1,0 +1,114 @@
+{
+  "$schema": "https://unykorn.ai/schemas/spatial-node-v1.json",
+  "nodeId": "orlando-hvac-os",
+  "displayName": "Central Florida HVAC Operating System",
+  "cluster": "storefront",
+  "agentOwner": "Hobbs",
+  "erc8004AgentId": "unykorn:agent:hobbs:orlando-hvac-os",
+  "domain": "hvac.unykorn.ai",
+  "endpoints": {
+    "status": "/api/brain/status",
+    "command": "/api/brain/command",
+    "platform": "/platform",
+    "operatorSignup": "/api/operator-signup",
+    "wsTarget": "ws://127.0.0.1:4410/ws/nodes",
+    "registryTarget": "http://127.0.0.1:4410/api/registry/register",
+    "llms": "/llms.txt",
+    "agentBookingAvailability": "/api/agent-booking/availability",
+    "telnyxWebhook": "/api/webhooks/telnyx"
+  },
+  "visual": {
+    "scene": "ObsidianField",
+    "typography": "JetBrains Mono",
+    "emojisAllowed": false,
+    "geometry": "octahedral-core",
+    "position": { "x": 14.5, "y": 3.2, "z": -6.8 },
+    "scale": 1.25,
+    "themes": {
+      "dark": {
+        "name": "Obsidian Vault & Molten Copper",
+        "base": "#0b0f14",
+        "gold": "#D4AF37",
+        "copper": "#F5750D",
+        "standbyCyan": "#00f2fe",
+        "verifiedEmerald": "#00e676"
+      },
+      "light": {
+        "name": "Refractive Alabaster Liquid Glass",
+        "base": "#e9eff6",
+        "surface": "#f7f9fb",
+        "copperAccent": "#e8731c",
+        "glacialCyan": "#0284C7",
+        "slateInk": "#0F172A"
+      }
+    }
+  },
+  "topologyEdges": [
+    {
+      "target": "portal.unykorn.ai",
+      "direction": "upstream",
+      "protocol": "https-json",
+      "label": "Operator Command Portal & Approval Gate"
+    },
+    {
+      "target": "genesis402.com",
+      "direction": "upstream",
+      "protocol": "x402-ready",
+      "label": "Agentic Discovery & Booking Rails"
+    },
+    {
+      "target": "chain.unykorn.ai",
+      "direction": "downstream",
+      "protocol": "unydna-v2",
+      "label": "Service Record & EPA Provenance Seal Sink"
+    },
+    {
+      "target": "Obsidian Knowledge Vault",
+      "direction": "bidirectional",
+      "protocol": "markdown-moc",
+      "label": "Central Florida Submarkets, 2026 A2L & Operator Docs"
+    },
+    {
+      "target": "NOAA NWS KMCO",
+      "direction": "upstream",
+      "protocol": "https-geojson",
+      "label": "Orlando Heat Index & Storm Alert Telemetry"
+    },
+    {
+      "target": "Telnyx 407/321/689",
+      "direction": "bidirectional",
+      "protocol": "ed25519-webhook",
+      "label": "24/7 Trilingual Voice & SMS Triage"
+    }
+  ],
+  "synapseFlareTriggers": [
+    {
+      "event": "emergency_triage_dispatched",
+      "particleColor": "#F5750D",
+      "chimeFrequencyHz": 587.33,
+      "durationMs": 950,
+      "description": "High-priority Central Florida no-cool or condensate leak intake"
+    },
+    {
+      "event": "approval_gate_staged",
+      "particleColor": "#D4AF37",
+      "chimeFrequencyHz": 440.0,
+      "durationMs": 700,
+      "description": "Kevan Hold Rule triggered for outbound SMS, social post, or release"
+    },
+    {
+      "event": "epa_provenance_sealed",
+      "particleColor": "#00e676",
+      "chimeFrequencyHz": 659.25,
+      "durationMs": 800,
+      "description": "Diagnostic & 2026 EPA 608 refrigerant record sealed with unydna-v2"
+    },
+    {
+      "event": "nfc_passport_tapped",
+      "particleColor": "#00f2fe",
+      "chimeFrequencyHz": 523.25,
+      "durationMs": 600,
+      "description": "Physical air-handler, van, or technician badge NFC scan"
+    }
+  ]
+}

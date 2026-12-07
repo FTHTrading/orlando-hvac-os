@@ -18,7 +18,9 @@ export async function GET(
   }
 
   const { searchParams, origin } = new URL(request.url);
-  const brand = await getBrandProfile();
+  const storedBrand = await getBrandProfile();
+  const customCompany = searchParams.get('company')?.trim();
+  const brand = customCompany ? { ...storedBrand, companyName: customCompany } : storedBrand;
 
   const tonnageParam = Number(searchParams.get('tonnage'));
   const seerParam = Number(searchParams.get('seer'));

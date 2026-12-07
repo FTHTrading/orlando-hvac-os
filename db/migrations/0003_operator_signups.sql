@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS operator_signups (
+  id TEXT PRIMARY KEY,
+  reservation_code TEXT NOT NULL,
+  company_name TEXT NOT NULL,
+  owner_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  metro_area TEXT NOT NULL,
+  zip_code TEXT NOT NULL,
+  fleet_size INTEGER NOT NULL,
+  plan_tier TEXT NOT NULL,
+  monthly_plan_cents BIGINT NOT NULL,
+  current_software TEXT NOT NULL,
+  needs_telnyx_number BOOLEAN NOT NULL DEFAULT TRUE,
+  needs_nfc_pack BOOLEAN NOT NULL DEFAULT TRUE,
+  needs_play_store BOOLEAN NOT NULL DEFAULT TRUE,
+  estimated_annual_lift_cents BIGINT NOT NULL,
+  notes TEXT,
+  status TEXT NOT NULL DEFAULT 'reserved',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

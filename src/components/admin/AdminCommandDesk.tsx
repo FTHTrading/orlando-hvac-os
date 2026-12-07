@@ -36,8 +36,24 @@ interface OverviewResponse {
     refrigerantLogsCount: number;
     pendingApprovals: number;
     comfortClubMembers: number;
+    operatorSignupsCount: number;
     verifiedServiceRecords: number;
   };
+  operatorSignups: Array<{
+    id: string;
+    reservationCode: string;
+    companyName: string;
+    ownerName: string;
+    email: string;
+    metroArea: string;
+    zipCode: string;
+    fleetSize: number;
+    planTier: string;
+    formattedMonthlyPlan: string;
+    formattedEstimatedAnnualLift: string;
+    status: string;
+    createdAt: string;
+  }>;
   jobs: Array<{
     id: string;
     trackingCode: string;
@@ -351,7 +367,8 @@ export function AdminCommandDesk() {
       {activeTab === 'operations' && (
         <>
           {overview && (
-            <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <>
+              <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               <div className="glass-panel rounded-2xl p-4">
                 <div className="text-[11px] font-semibold uppercase text-slate-500">Active Jobs</div>
                 <div className="mt-1 font-mono text-2xl font-bold text-slate-900">
@@ -388,7 +405,53 @@ export function AdminCommandDesk() {
                   {overview.metrics.comfortClubMembers}
                 </div>
               </div>
+              <div className="glass-panel rounded-2xl p-4">
+                <div className="text-[11px] font-semibold uppercase text-emerald-700">Operator Signups</div>
+                <div className="mt-1 font-mono text-2xl font-bold text-emerald-700">
+                  {overview.metrics.operatorSignupsCount}
+                </div>
+              </div>
             </section>
+
+            {/* hvac.unykorn.ai Contractor Signups */}
+            <section className="glass-panel rounded-3xl p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-lg font-bold text-slate-900">
+                    Contractor Territory Reservations (hvac.unykorn.ai)
+                  </h2>
+                  <p className="text-xs text-slate-600">
+                    Real HVAC branch reservations submitted via /platform. Onboarding outreach holds in the Approval Queue below.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 space-y-2">
+                {overview.operatorSignups.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4 text-xs text-slate-600">
+                    No contractor reservations submitted yet.
+                  </div>
+                ) : (
+                  overview.operatorSignups.map((s) => (
+                    <div
+                      key={s.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3.5 text-xs"
+                    >
+                      <div>
+                        <span className="font-mono font-bold text-glacial-600">{s.reservationCode}</span>{' '}
+                        <strong className="text-slate-900">{s.companyName}</strong> ({s.ownerName} - {s.email})
+                        <div className="mt-0.5 text-slate-600">
+                          {s.metroArea} {s.zipCode} | {s.fleetSize} vans | Tier: {s.planTier.toUpperCase()} ({s.formattedMonthlyPlan}/mo)
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-emerald-100 px-3 py-1 font-mono font-bold text-emerald-900">
+                        Projected Lift: {s.formattedEstimatedAnnualLift}/yr
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+            </>
           )}
 
           {/* Autonomous Agents & Telnyx Live Tester */}

@@ -216,6 +216,28 @@ export interface BrandProfileRecord {
   updatedAt: string;
 }
 
+export interface OperatorSignupRecord {
+  id: string;
+  reservationCode: string;
+  companyName: string;
+  ownerName: string;
+  email: string;
+  phone: string;
+  metroArea: string;
+  zipCode: string;
+  fleetSize: number;
+  planTier: 'growth' | 'fleet' | 'enterprise';
+  monthlyPlanCents: bigint;
+  currentSoftware: string;
+  needsTelnyxNumber: boolean;
+  needsNfcPack: boolean;
+  needsPlayStore: boolean;
+  estimatedAnnualLiftCents: bigint;
+  notes: string | null;
+  status: 'reserved' | 'onboarding' | 'live';
+  createdAt: string;
+}
+
 interface LocalStoreState {
   units: HvacUnitRecord[];
   vans: ServiceVanRecord[];
@@ -228,6 +250,7 @@ interface LocalStoreState {
   vault: Record<string, VaultConnectionStored>;
   promoBanner: PromoBannerRecord;
   brandProfile: BrandProfileRecord;
+  operatorSignups: OperatorSignupRecord[];
   sandboxActive: boolean;
   approvals: OutboundApprovalRecord[];
   telnyxEvents: TelnyxCallEventRecord[];
@@ -276,6 +299,7 @@ function createEmptyStore(): LocalStoreState {
     vault: {},
     promoBanner: { ...DEFAULT_PROMO_BANNER },
     brandProfile: { ...DEFAULT_BRAND_PROFILE },
+    operatorSignups: [],
     sandboxActive: false,
     approvals: [],
     telnyxEvents: [],
@@ -320,9 +344,18 @@ function readLocalStore(): LocalStoreState {
 
 function writeLocalStore(state: LocalStoreState): void {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tempPath = `${STORE_PATH}.${process.pid}.tmp`;
-  fs.writeFileSync(tempPath, serializeStore(state), 'utf8');
-  fs.renameSync(tempPath, STORE_PATH);
+  const serialized = serializeStore(state);
+  const tempPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tempPath, serialized, 'utf8');
+  try {
+    fs.renameSync(tempPath, STORE_PATH);
+  } catch {
+    // Windows atomic rename fallback when another handle briefly inspects the target file
+    fs.writeFileSync(STORE_PATH, serialized, 'utf8');
+    if (fs.existsSync(tempPath)) {
+      fs.rmSync(tempPath, { force: true });
+    }
+  }
 }
 
 function inferCountyFromZip(zipCode: string): string {
@@ -1449,16 +1482,18 @@ export async function getAdminOverviewSnapshot(): Promise<{
   comfortClub: ComfortClubRecord[];
   nfcTags: NfcTagRecord[];
   telnyxEvents: TelnyxCallEventRecord[];
+  operatorSignups: OperatorSignupRecord[];
   sealsCount: number;
   sandboxActive: boolean;
   storageDiagnostics: Awaited<ReturnType<typeof getStorageDiagnostics>>;
 }> {
-  const [jobs, vans, diagData, approvals, comfortClub, storageDiagnostics] = await Promise.all([
+  const [jobs, vans, diagData, approvals, comfortClub, operatorSignups, storageDiagnostics] = await Promise.all([
     listDispatchJobs(),
     listServiceVans(),
     listDiagnostics(),
     listOutboundApprovals(),
     listComfortClubMembers(),
+    listOperatorSignups(),
     getStorageDiagnostics(),
   ]);
 
@@ -1472,6 +1507,7 @@ export async function getAdminOverviewSnapshot(): Promise<{
     comfortClub,
     nfcTags: store.nfcTags,
     telnyxEvents: store.telnyxEvents,
+    operatorSignups,
     sealsCount: storageDiagnostics.provenanceIntegrity.count,
     sandboxActive: store.sandboxActive,
     storageDiagnostics,
@@ -1678,6 +1714,90 @@ export async function loadWalkthroughSandbox(): Promise<{
   };
 }
 
+export async function createOperatorSignup(input: {
+  companyName: string;
+  ownerName: string;
+  email: string;
+  phone: string;
+  metroArea: string;
+  zipCode: string;
+  fleetSize: number;
+  planTier: 'growth' | 'fleet' | 'enterprise';
+  monthlyPlanCents: bigint;
+  currentSoftware: string;
+  needsTelnyxNumber: boolean;
+  needsNfcPack: boolean;
+  needsPlayStore: boolean;
+  estimatedAnnualLiftCents: bigint;
+  notes?: string | null;
+}): Promise<{ signup: OperatorSignupRecord; verifiedRecordCode: string }> {
+  const now = new Date().toISOString();
+  const id = `OPS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+  const reservationCode = `LAUNCH-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
+  const signup: OperatorSignupRecord = {
+    id,
+    reservationCode,
+    companyName: input.companyName,
+    ownerName: input.ownerName,
+    email: input.email,
+    phone: input.phone,
+    metroArea: input.metroArea,
+    zipCode: input.zipCode,
+    fleetSize: input.fleetSize,
+    planTier: input.planTier,
+    monthlyPlanCents: input.monthlyPlanCents,
+    currentSoftware: input.currentSoftware,
+    needsTelnyxNumber: input.needsTelnyxNumber,
+    needsNfcPack: input.needsNfcPack,
+    needsPlayStore: input.needsPlayStore,
+    estimatedAnnualLiftCents: input.estimatedAnnualLiftCents,
+    notes: input.notes ?? null,
+    status: 'reserved',
+    createdAt: now,
+  };
+
+  const pg = getPostgresDb();
+  if (pg) {
+    await pg.insert(schema.operatorSignups).values({
+      ...signup,
+      createdAt: new Date(now),
+    });
+  } else {
+    const store = readLocalStore();
+    store.operatorSignups.unshift(signup);
+    writeLocalStore(store);
+  }
+
+  const seal = await appendProvenanceSeal('operator_signup', signup.id, {
+    reservationCode: signup.reservationCode,
+    companyName: signup.companyName,
+    metroArea: signup.metroArea,
+    planTier: signup.planTier,
+    fleetSize: signup.fleetSize,
+  });
+
+  return { signup, verifiedRecordCode: seal.recordCode };
+}
+
+export async function listOperatorSignups(): Promise<OperatorSignupRecord[]> {
+  const pg = getPostgresDb();
+  if (pg) {
+    const rows = await pg
+      .select()
+      .from(schema.operatorSignups)
+      .orderBy(desc(schema.operatorSignups.createdAt))
+      .limit(100);
+    return rows.map((r) => ({
+      ...r,
+      planTier: r.planTier as OperatorSignupRecord['planTier'],
+      status: r.status as OperatorSignupRecord['status'],
+      createdAt: r.createdAt.toISOString(),
+    }));
+  }
+  return readLocalStore().operatorSignups;
+}
+
 export async function resetToCleanProduction(): Promise<{ sandboxActive: false }> {
   const store = readLocalStore();
   store.units = [];
@@ -1690,6 +1810,7 @@ export async function resetToCleanProduction(): Promise<{ sandboxActive: false }
   store.seals = [];
   store.approvals = [];
   store.telnyxEvents = [];
+  store.operatorSignups = [];
   store.sandboxActive = false;
   writeLocalStore(store);
   return { sandboxActive: false };
