@@ -7,6 +7,8 @@ import {
   calculateOperatorRevenueUplift,
   type OperatorPlanTier,
 } from '@/lib/finance/operator-roi';
+import { useI18n } from '@/components/I18nProvider';
+import { getSiteCopy } from '@/lib/i18n/site-copy';
 
 export interface CalculatorSharedState {
   serviceVans: number;
@@ -25,6 +27,8 @@ export function OperatorRoiCalculator({
   onChange: (next: CalculatorSharedState) => void;
   onReserveClick: () => void;
 }) {
+  const { lang } = useI18n();
+  const copy = getSiteCopy(lang).roiCalculator;
   const roi = calculateOperatorRevenueUplift(state);
 
   return (
@@ -32,28 +36,29 @@ export function OperatorRoiCalculator({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-            <Calculator className="h-3.5 w-3.5" /> Exact Integer Revenue Recovery Calculator
+            <Calculator className="h-3.5 w-3.5" /> {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            How Much Revenue Is Your Fleet Leaving on the Table?
+            {copy.title}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Adjust your real truck count and weekly missed-call volume to model deterministic monthly recovery and per-seat software savings.
-          </p>
+          <p className="mt-1 text-sm text-slate-600">{copy.subtitle}</p>
         </div>
         <button
           type="button"
           onClick={onReserveClick}
           className="rounded-xl bg-dispatch-500 px-5 py-3 text-xs font-bold text-white shadow-sm hover:bg-dispatch-600"
         >
-          Lock This Territory & Plan
+          {copy.lockBtn}
         </button>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-white/80 p-5 lg:col-span-5">
           <label className="block text-xs font-semibold text-slate-700">
-            Active Service Vans: <span className="font-mono text-glacial-600">{state.serviceVans} Vans</span>
+            {copy.vansLabel}{' '}
+            <span className="font-mono text-glacial-600">
+              {state.serviceVans} {copy.vansSuffix}
+            </span>
             <input
               type="range"
               min={1}
@@ -65,8 +70,10 @@ export function OperatorRoiCalculator({
           </label>
 
           <label className="block text-xs font-semibold text-slate-700">
-            Missed Calls / After-Hours Voicemails per Week:{' '}
-            <span className="font-mono text-dispatch-600">{state.missedCallsPerWeek} calls/wk</span>
+            {copy.missedCallsLabel}{' '}
+            <span className="font-mono text-dispatch-600">
+              {state.missedCallsPerWeek} {copy.missedCallsSuffix}
+            </span>
             <input
               type="range"
               min={0}
@@ -78,7 +85,7 @@ export function OperatorRoiCalculator({
           </label>
 
           <label className="block text-xs font-semibold text-slate-700">
-            Average Repair Ticket:{' '}
+            {copy.avgRepairLabel}{' '}
             <span className="font-mono text-slate-900">${state.avgRepairDollars}</span>
             <input
               type="range"
@@ -92,21 +99,25 @@ export function OperatorRoiCalculator({
           </label>
 
           <label className="block text-xs font-semibold text-slate-700">
-            Average High-Efficiency Replacement Ticket:{' '}
-            <span className="font-mono text-slate-900">${state.avgReplacementDollars.toLocaleString()}</span>
+            {copy.avgReplaceLabel}{' '}
+            <span className="font-mono text-slate-900">
+              ${state.avgReplacementDollars.toLocaleString()}
+            </span>
             <input
               type="range"
               min={6500}
               max={20000}
               step={500}
               value={state.avgReplacementDollars}
-              onChange={(e) => onChange({ ...state, avgReplacementDollars: Number(e.target.value) })}
+              onChange={(e) =>
+                onChange({ ...state, avgReplacementDollars: Number(e.target.value) })
+              }
               className="mt-2 w-full accent-glacial-500"
             />
           </label>
 
           <label className="block text-xs font-semibold text-slate-700">
-            Selected OS Plan Tier
+            {copy.planLabel}
             <select
               value={state.selectedTier}
               onChange={(e) =>
@@ -114,9 +125,9 @@ export function OperatorRoiCalculator({
               }
               className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-900"
             >
-              <option value="growth">Growth Branch ($299/mo flat)</option>
-              <option value="fleet">Regional Fleet OS ($599/mo flat)</option>
-              <option value="enterprise">Multi-Market Enterprise ($1,299/mo flat)</option>
+              <option value="growth">{copy.planOptions.growth}</option>
+              <option value="fleet">{copy.planOptions.fleet}</option>
+              <option value="enterprise">{copy.planOptions.enterprise}</option>
             </select>
           </label>
         </div>
@@ -125,58 +136,55 @@ export function OperatorRoiCalculator({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/85 p-5 sm:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
-                Projected Annual Revenue Lift & Software Savings
+                {copy.annualLiftLabel}
               </span>
               <span className="rounded-full bg-white px-3 py-1 font-mono text-xs font-bold text-emerald-800">
-                Est. Payback: {roi.paybackDaysInteger} {roi.paybackDaysInteger === 1 ? 'Day' : 'Days'}
+                {copy.paybackPrefix} {roi.paybackDaysInteger}{' '}
+                {roi.paybackDaysInteger === 1 ? copy.daySingular : copy.dayPlural}
               </span>
             </div>
             <div className="mt-2 font-mono text-4xl font-bold text-slate-900 sm:text-5xl">
               {formatCents(roi.totalAnnualUpliftCents)}
-              <span className="text-base font-medium text-slate-600"> / yr</span>
+              <span className="text-base font-medium text-slate-600"> {copy.perYearSuffix}</span>
             </div>
             <p className="mt-2 text-xs text-emerald-900">
-              Monthly total: <strong>{formatCents(roi.totalMonthlyUpliftCents)}/mo</strong> vs.{' '}
-              <strong>{formatCents(roi.monthlyPlanCents)}/mo</strong> flat platform fee.
+              {copy.monthlyPrefix} <strong>{formatCents(roi.totalMonthlyUpliftCents)}</strong>{' '}
+              {copy.monthlyVs} <strong>{formatCents(roi.monthlyPlanCents)}</strong>{' '}
+              {copy.monthlySuffix}
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase text-slate-500">
-              <PhoneCall className="h-4 w-4 text-dispatch-500" /> Missed-Call Recovery (35%)
+              <PhoneCall className="h-4 w-4 text-dispatch-500" /> {copy.missedCallCardTitle}
             </div>
             <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
               {formatCents(roi.monthlyMissedCallRecoveryCents)}/mo
             </div>
-            <p className="mt-1 text-xs text-slate-600">
-              Instant EN/ES/PT Telnyx text-back captures callers before they dial the next Google result.
-            </p>
+            <p className="mt-1 text-xs text-slate-600">{copy.missedCallCardBody}</p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase text-slate-500">
-              <TrendingUp className="h-4 w-4 text-glacial-500" /> Replacement Close Lift
+              <TrendingUp className="h-4 w-4 text-glacial-500" /> {copy.replacementCardTitle}
             </div>
             <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
               {formatCents(roi.monthlyReplacementLiftCents)}/mo
             </div>
-            <p className="mt-1 text-xs text-slate-600">
-              Good/Better/Best side-by-side proposals with 30% tax credits and kWh ROI math.
-            </p>
+            <p className="mt-1 text-xs text-slate-600">{copy.replacementCardBody}</p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:col-span-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase text-slate-500">
-                <WalletCards className="h-4 w-4 text-glacial-500" /> Per-Seat CRM Savings vs. Legacy $350/Van Tools
+                <WalletCards className="h-4 w-4 text-glacial-500" /> {copy.crmSavingsCardTitle}
               </div>
               <span className="font-mono text-xl font-bold text-glacial-600">
-                {formatCents(roi.monthlyCrmSeatSavingsCents)}/mo saved
+                {formatCents(roi.monthlyCrmSeatSavingsCents)}
+                {copy.crmSavingsSuffix}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Deterministic arithmetic projection calculated directly from your inputs above; actual results vary by call volume, close rate, and market seasonality.
-            </p>
+            <p className="mt-1 text-[11px] text-slate-500">{copy.disclaimer}</p>
           </div>
         </div>
       </div>

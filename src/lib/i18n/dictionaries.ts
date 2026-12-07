@@ -8,7 +8,15 @@ export interface Dictionary {
   navAdmin: string;
   navNfcDemo: string;
   navDownloadApp: string;
+  navPdfs: string;
+  navContractors: string;
+  promoFallbackHeadline: string;
+  promoFallbackCta: string;
   heroBadge: string;
+  heroEmergencyBadge: string;
+  heroTerritoryOverlay: string;
+  footerLicensed: string;
+  footerDirectory: string;
   heroTitle: string;
   heroSubtitle: string;
   heroCtaEmergency: string;
@@ -73,7 +81,15 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navAdmin: 'Dispatch Desk',
     navNfcDemo: 'NFC Passport',
     navDownloadApp: 'Get App',
+    navPdfs: 'PDFs',
+    navContractors: 'For Contractors',
+    promoFallbackHeadline: '95F Heatwave AC Precision Tune-Up $69 | Up to 30% Federal Tax Credit + OUC/Duke Rebates',
+    promoFallbackCta: 'Claim $69 Tune-Up',
     heroBadge: 'Orange, Osceola & Seminole Counties | 24/7 Emergency Dispatch',
+    heroEmergencyBadge: '24/7 Emergency Dispatch',
+    heroTerritoryOverlay: 'LAKE NONA / GREATER ORLANDO SERVICE TERRITORY',
+    footerLicensed: 'Licensed Mechanical Contractor',
+    footerDirectory: 'Assistant Directory (llms.txt)',
     heroTitle: 'Cool-Air Sanctuary Engineered for Central Florida Heat.',
     heroSubtitle:
       '60-second emergency triage, repair-first Good/Better/Best pricing with 30% federal tax credits, and live technician dispatch across St. Cloud, Lake Nona, Kissimmee, Winter Park, Dr. Phillips, and Sanford.',
@@ -140,7 +156,15 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navAdmin: 'Despacho',
     navNfcDemo: 'Pasaporte NFC',
     navDownloadApp: 'Descargar App',
+    navPdfs: 'PDFs',
+    navContractors: 'Para Contratistas',
+    promoFallbackHeadline: 'Afinacion de Aire 95F por $69 | Hasta 30% Credito Fiscal Federal + Reembolsos OUC/Duke',
+    promoFallbackCta: 'Reclamar $69',
     heroBadge: 'Condados de Orange, Osceola y Seminole | Emergencias 24/7',
+    heroEmergencyBadge: 'Despacho de Emergencia 24/7',
+    heroTerritoryOverlay: 'TERRITORIO LAKE NONA / GRAN ORLANDO',
+    footerLicensed: 'Contratista Mecanico Licenciado',
+    footerDirectory: 'Directorio de Asistente (llms.txt)',
     heroTitle: 'Aire Fresco Confiable Disenado para el Calor de Florida Central.',
     heroSubtitle:
       'Triaje de emergencia en 60 segundos, precios transparentes Bueno/Mejor/Optimo con hasta 30% de credito fiscal federal y despacho en vivo en Lake Nona, St. Cloud, Kissimmee, Winter Park, Dr. Phillips y Sanford.',
@@ -206,7 +230,15 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navAdmin: 'Central',
     navNfcDemo: 'Passaporte NFC',
     navDownloadApp: 'Baixar App',
+    navPdfs: 'PDFs',
+    navContractors: 'Para Contratantes',
+    promoFallbackHeadline: 'Revisao de Ar 95F por $69 | Ate 30% Credito Fiscal Federal + Descontos OUC/Duke',
+    promoFallbackCta: 'Resgatar $69',
     heroBadge: 'Condados de Orange, Osceola e Seminole | Plantao 24/7',
+    heroEmergencyBadge: 'Plantao de Emergencia 24/7',
+    heroTerritoryOverlay: 'TERRITORIO LAKE NONA / GRANDE ORLANDO',
+    footerLicensed: 'Empreiteiro Mecanico Licenciado',
+    footerDirectory: 'Diretorio de Assistente (llms.txt)',
     heroTitle: 'Conforto Termico Projetado para o Calor da Florida Central.',
     heroSubtitle:
       'Triagem de emergencia em 60 segundos, orcamento transparente Bom/Melhor/Ideal com 30% de credito fiscal federal e despacho ao vivo em Lake Nona, St. Cloud, Kissimmee, Winter Park, Dr. Phillips e Sanford.',

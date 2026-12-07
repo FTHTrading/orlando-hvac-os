@@ -19,9 +19,9 @@ export function AppHeader() {
     { href: '/', label: t.navHomeowner, icon: Fan },
     { href: '/tech', label: t.navTech, icon: Wrench },
     { href: '/admin', label: t.navAdmin, icon: Shield },
-    { href: '/downloads', label: 'PDFs', icon: FileDown },
+    { href: '/downloads', label: t.navPdfs, icon: FileDown },
     { href: '/tap/unit/UNIT-CLIMATE-01', label: t.navNfcDemo, icon: Nfc },
-    { href: '/platform', label: 'For Contractors', icon: Rocket },
+    { href: '/platform', label: t.navContractors, icon: Rocket },
   ];
 
   const langs: UiLang[] = ['en', 'es', 'pt'];

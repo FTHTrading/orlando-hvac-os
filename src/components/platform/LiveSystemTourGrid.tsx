@@ -1,79 +1,44 @@
+'use client';
+
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, FileDown, Nfc, Shield, Sparkles, Wrench } from 'lucide-react';
+import { useI18n } from '@/components/I18nProvider';
+import { getSiteCopy } from '@/lib/i18n/site-copy';
 
-const LIVE_MODULES = [
-  {
-    title: '60-Second No-Cool Triage & Quote Engine',
-    badge: 'HOMEOWNER PORTAL',
-    href: '/?view=homeowner',
-    cta: 'Test Live Homeowner Flow',
-    image: '/images/photos/carrier-heat-pump.jpg',
-    icon: Sparkles,
-    summary:
-      'Instant EN/ES/PT symptom triage, unit photo upload, Good/Better/Best upfront pricing with 30% Federal 25C tax credit, utility rebates, and live dispatch tracker.',
-  },
-  {
-    title: 'Offline Field Tech Tablet & EPA 2026 A2L',
-    badge: 'FIELD TECH MODE',
-    href: '/tech',
-    cta: 'Open Field Tech Tablet',
-    image: '/images/photos/hvac-field-service.jpg',
-    icon: Wrench,
-    summary:
-      'Big-button GPS dispatch, superheat/subcooling/delta-T checklist, R-454B/R-32 EPA 608 logging with IndexedDB attic offline sync, and OEM fault lookup.',
-  },
-  {
-    title: 'Owner Desk, Brand Studio & API Vault',
-    badge: 'COMMAND CENTER',
-    href: '/admin',
-    cta: 'Inspect Owner Command Desk',
-    image: '/images/photos/ductwork-precision.jpg',
-    icon: Shield,
-    summary:
-      'Rebrand company name & license in 30 seconds, plug in Telnyx/Stripe/Maps keys via AES-256-GCM vault, monitor ZIP demand, and control the Hold Approval Queue.',
-  },
-  {
-    title: 'Physical NFC Air-Handler & QR Stickers',
-    badge: 'TAP-AND-GO NFC',
-    href: '/tap/unit/UNIT-CLIMATE-01',
-    cta: 'Preview Equipment Passport',
-    image: '/images/photos/smart-thermostat-live.jpg',
-    icon: Nfc,
-    summary:
-      'Homeowners tap the sticker on their air handler to view filter size, SEER2 specs, and trigger 1-tap emergency dispatch; techs tap for full repair history.',
-  },
-  {
-    title: '5 Executive Fillable AcroForm HVAC PDFs',
-    badge: 'FILLABLE PDF SUITE',
-    href: '/downloads',
-    cta: 'Open Fillable PDF Hub',
-    image: '/images/photos/hero-lake-nona-home.jpg',
-    icon: FileDown,
-    summary:
-      'Download or pre-fill interactive Proposal Worksheets, EPA 2026 Diagnostic Reports, Equipment Passports, Comfort Club Agreements, and Operator Launch Playbooks.',
-  },
-];
+const MODULE_ICONS: Record<string, { image: string; icon: typeof Sparkles }> = {
+  '/?view=homeowner': { image: '/images/photos/carrier-heat-pump.jpg', icon: Sparkles },
+  '/tech': { image: '/images/photos/hvac-field-service.jpg', icon: Wrench },
+  '/admin': { image: '/images/photos/ductwork-precision.jpg', icon: Shield },
+  '/tap/unit/UNIT-CLIMATE-01': { image: '/images/photos/smart-thermostat-live.jpg', icon: Nfc },
+  '/downloads': { image: '/images/photos/hero-lake-nona-home.jpg', icon: FileDown },
+};
 
 export function LiveSystemTourGrid() {
+  const { lang } = useI18n();
+  const copy = getSiteCopy(lang).liveTour;
+
   return (
     <section id="live-tour" className="glass-panel rounded-3xl p-6 sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">
-            Zero Vaporware — Everything Is Live Inside This System
+            {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            Test-Drive Every Production Module Before You Sign Up
+            {copy.title}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Click any card below to inspect the live homeowner, technician, dispatch, NFC, or fillable PDF experience running right now.
-          </p>
+          <p className="mt-1 text-sm text-slate-600">{copy.subtitle}</p>
         </div>
       </div>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {LIVE_MODULES.map((mod) => {
-          const Icon = mod.icon;
+        {copy.modules.map((mod) => {
+          const meta = MODULE_ICONS[mod.href] ?? {
+            image: '/images/photos/hero-lake-nona-home.jpg',
+            icon: Sparkles,
+          };
+          const Icon = meta.icon;
           return (
             <Link
               key={mod.href}
@@ -83,7 +48,7 @@ export function LiveSystemTourGrid() {
               <div>
                 <div className="relative h-44 overflow-hidden bg-slate-900">
                   <img
-                    src={mod.image}
+                    src={meta.image}
                     alt={mod.title}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
