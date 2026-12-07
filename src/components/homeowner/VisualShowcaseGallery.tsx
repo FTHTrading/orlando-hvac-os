@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Camera, FileDown, ShieldCheck } from 'lucide-react';
+import { LiquidGlassCard } from '@/components/ui/LiquidGlassCard';
 
 const GALLERY_ITEMS = [
   {
@@ -13,9 +14,30 @@ const GALLERY_ITEMS = [
       'Variable-speed outdoor heat pump installed on a raised vibration-isolated pad for Central Florida storm resilience.',
   },
   {
+    src: '/images/photos/refrigerant-gauge-check.jpg',
+    title: 'Digital Manifold & EPA 608 Precision',
+    tag: 'R-454B / R-410A SUBCOOLING',
+    caption:
+      'Gauge manifold verification of superheat, subcooling, and 2026 EPA refrigerant recovery & charge compliance.',
+  },
+  {
+    src: '/images/photos/copper-refrigerant-piping.jpg',
+    title: 'Copper Line-Set & Plenum Craft',
+    tag: 'NITROGEN-PURGED BRAZING',
+    caption:
+      'Clean copper suction/liquid line fabrication and sealed sheet-metal air-handler transitions.',
+  },
+  {
+    src: '/images/photos/florida-storm-surge.jpg',
+    title: 'Central Florida Lightning & Surge Shield',
+    tag: 'NOAA STORM ALERT READY',
+    caption:
+      'Dedicated condenser surge arrestors and wind-rated tie-downs engineered for afternoon Central Florida lightning storms.',
+  },
+  {
     src: '/images/photos/smart-thermostat-live.jpg',
     title: 'Precision Indoor Comfort Control',
-    tag: 'SMART THERMOSTAT CALIBRATION',
+    tag: '46% RH HUMIDITY TUNING',
     caption:
       'Multi-stage humidity-aware thermostat commissioning tuned for Orlando summer latent loads.',
   },
@@ -28,10 +50,17 @@ const GALLERY_ITEMS = [
   },
   {
     src: '/images/photos/hvac-field-service.jpg',
-    title: 'Master Coil & Refrigerant Diagnostics',
-    tag: 'EPA 608 & 2026 A2L READY',
+    title: 'Evaporator V-Coil & Airflow Diagnostics',
+    tag: '18-22F DELTA-T TARGET',
     caption:
-      'Hands-on evaporator V-coil inspection, superheat/subcooling verification, and digital safety logging.',
+      'Hands-on coil inspection, static pressure testing, and condensate float safety verification.',
+  },
+  {
+    src: '/images/photos/inverter-heat-pump-closeup.jpg',
+    title: 'Side-Discharge Inverter Heat Pump',
+    tag: '18.5 SEER2 COMPACT FOOTPRINT',
+    caption:
+      'Ultra-quiet side-discharge inverter condenser ideal for Winter Park, Lake Nona, and zero-lot-line subdivisions.',
   },
 ];
 
@@ -58,11 +87,8 @@ export function VisualShowcaseGallery() {
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {GALLERY_ITEMS.map((item) => (
-          <div
-            key={item.src}
-            className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 shadow-sm transition hover:border-glacial-500/50"
-          >
-            <div className="relative h-48 overflow-hidden bg-slate-900">
+          <LiquidGlassCard key={item.src} className="group overflow-hidden">
+            <div className="relative h-44 overflow-hidden rounded-t-3xl bg-slate-900">
               <img
                 src={item.src}
                 alt={item.title}
@@ -79,7 +105,7 @@ export function VisualShowcaseGallery() {
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.caption}</p>
             </div>
-          </div>
+          </LiquidGlassCard>
         ))}
       </div>
     </section>

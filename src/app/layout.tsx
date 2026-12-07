@@ -7,6 +7,7 @@ import { BrandProvider } from '@/components/BrandProvider';
 import { TopWeatherPromoBanner } from '@/components/TopWeatherPromoBanner';
 import { AppHeader } from '@/components/AppHeader';
 import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
+import { LiquidAmbientBackdrop } from '@/components/ui/LiquidAmbientBackdrop';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -40,6 +41,7 @@ export default function RootLayout({
         <ThemeProvider>
           <BrandProvider>
             <I18nProvider>
+              <LiquidAmbientBackdrop />
               <ServiceWorkerRegistrar />
               <TopWeatherPromoBanner />
               <AppHeader />

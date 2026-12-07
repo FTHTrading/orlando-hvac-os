@@ -10,6 +10,8 @@ import {
 import { LiveSystemTourGrid } from '@/components/platform/LiveSystemTourGrid';
 import { OperatorPricingComparison } from '@/components/platform/OperatorPricingComparison';
 import { OperatorSignupForm } from '@/components/platform/OperatorSignupForm';
+import { LiquidGlassHvacScene } from '@/components/three/LiquidGlassHvacScene';
+import { HvacRealWorldLifecycle } from '@/components/hvac/HvacRealWorldLifecycle';
 
 export default function HvacUnykornPlatformPage() {
   const [calcState, setCalcState] = useState<CalculatorSharedState>({
@@ -114,11 +116,15 @@ export default function HvacUnykornPlatformPage() {
         </div>
       </section>
 
+      <LiquidGlassHvacScene />
+
       <OperatorRoiCalculator
         state={calcState}
         onChange={setCalcState}
         onReserveClick={scrollToSignup}
       />
+
+      <HvacRealWorldLifecycle />
 
       <LiveSystemTourGrid />
 
