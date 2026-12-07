@@ -5,10 +5,12 @@
   "cluster": "storefront",
   "agentOwner": "Hobbs",
   "erc8004AgentId": "unykorn:agent:hobbs:orlando-hvac-os",
-  "domain": "orlando-hvac-os.local",
+  "domain": "hvac.unykorn.ai",
   "endpoints": {
     "status": "/api/brain/status",
     "command": "/api/brain/command",
+    "platform": "/platform",
+    "operatorSignup": "/api/operator-signup",
     "wsTarget": "ws://127.0.0.1:4410/ws/nodes",
     "registryTarget": "http://127.0.0.1:4410/api/registry/register",
     "llms": "/llms.txt",

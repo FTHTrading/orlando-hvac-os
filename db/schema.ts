@@ -270,3 +270,25 @@ export const brandProfiles = pgTable('brand_profiles', {
   neighborPromoCents: bigint('neighbor_promo_cents', { mode: 'bigint' }).notNull().default(4900n),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const operatorSignups = pgTable('operator_signups', {
+  id: text('id').primaryKey(),
+  reservationCode: text('reservation_code').notNull(),
+  companyName: text('company_name').notNull(),
+  ownerName: text('owner_name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull(),
+  metroArea: text('metro_area').notNull(),
+  zipCode: text('zip_code').notNull(),
+  fleetSize: integer('fleet_size').notNull(),
+  planTier: text('plan_tier').notNull(), // 'growth' | 'fleet' | 'enterprise'
+  monthlyPlanCents: bigint('monthly_plan_cents', { mode: 'bigint' }).notNull(),
+  currentSoftware: text('current_software').notNull(),
+  needsTelnyxNumber: boolean('needs_telnyx_number').notNull().default(true),
+  needsNfcPack: boolean('needs_nfc_pack').notNull().default(true),
+  needsPlayStore: boolean('needs_play_store').notNull().default(true),
+  estimatedAnnualLiftCents: bigint('estimated_annual_lift_cents', { mode: 'bigint' }).notNull(),
+  notes: text('notes'),
+  status: text('status').notNull().default('reserved'), // 'reserved' | 'onboarding' | 'live'
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});

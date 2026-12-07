@@ -11,7 +11,10 @@ export async function GET() {
 
 > 20+ years of trusted residential and light-commercial HVAC repair, maintenance, and high-efficiency heat pump installation across Greater Orlando (Orange, Osceola, and Seminole Counties, Florida). Instant trilingual support in English, Spanish, and Portuguese.
 
-## Core Services & Emergency Triage
+## Core Services & Operator Platform
+- HVAC Contractor Operating System & Signup (hvac.unykorn.ai): ${baseUrl}/platform
+- Operator Territory Reservation API: POST ${baseUrl}/api/operator-signup
+- Interactive Fillable HVAC PDF Suite: ${baseUrl}/downloads
 - 24/7 No-Cool Emergency Dispatch (60-90 minute priority arrival for 85F+ homes, condensate overflows, and vulnerable occupants)
 - Repair-First Upfront Good / Better / Best Quotes (automatic 30% Federal 25C tax credit + OUC, Duke Energy, and KUA rebate calculation)
 - 2026 EPA HFC Transition Ready (R-454B & R-32 A2L-compliant installations and legacy R-410A service)

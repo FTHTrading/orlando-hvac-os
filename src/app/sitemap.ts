@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${baseUrl}/platform`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+    { url: `${baseUrl}/downloads`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     {
       url: `${baseUrl}/guides/r410a-to-a2l-florida-2026`,
       lastModified: now,

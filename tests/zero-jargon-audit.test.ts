@@ -47,6 +47,8 @@ describe('Zero-Jargon & Zero-Emoji Facade Audit', () => {
       path.join(ROOT, 'src', 'app', 'tap'),
       path.join(ROOT, 'src', 'app', 'service-areas'),
       path.join(ROOT, 'src', 'app', 'guides'),
+      path.join(ROOT, 'src', 'app', 'platform'),
+      path.join(ROOT, 'src', 'app', 'downloads'),
       path.join(ROOT, 'src', 'app', 'llms.txt'),
       path.join(ROOT, 'README.md'),
     ];
