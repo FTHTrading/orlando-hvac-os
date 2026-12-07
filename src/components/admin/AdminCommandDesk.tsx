@@ -6,6 +6,7 @@ import {
   Building2,
   CheckCircle2,
   CloudSun,
+  Compass,
   FileDown,
   FlaskConical,
   KeyRound,
@@ -14,6 +15,7 @@ import {
   PhoneIncoming,
   RotateCcw,
   Send,
+  Share2,
   ShieldCheck,
   Truck,
   XCircle,
@@ -22,8 +24,43 @@ import { useI18n } from '@/components/I18nProvider';
 import { VaultConnectionsDrawer } from './VaultConnectionsDrawer';
 import { BrandStudioPanel } from './BrandStudioPanel';
 import { NfcStickerStudio } from './NfcStickerStudio';
+import { AdminGuidedTour } from './AdminGuidedTour';
+import { AutomationAgentsPanel } from './AutomationAgentsPanel';
 
-type AdminTab = 'operations' | 'nfc' | 'brand' | 'vault';
+type AdminTab = 'operations' | 'automation' | 'nfc' | 'brand' | 'vault';
+
+const ADMIN_TAB_COPY = {
+  en: {
+    tourBtn: 'Interactive Guided Tour',
+    hideTourBtn: 'Hide Tour',
+    tabOps: 'Operations & Approvals',
+    tabAuto: 'AI Social & Email',
+    tabNfc: 'NFC & Sticker Studio',
+    tabBrand: 'Launch & Brand Studio',
+    tabVault: 'Connections & Keys Vault',
+    playbookBtn: 'Playbook PDF',
+  },
+  es: {
+    tourBtn: 'Tour Guiado Interactivo',
+    hideTourBtn: 'Ocultar Tour',
+    tabOps: 'Operaciones y Aprobaciones',
+    tabAuto: 'Redes y Correo IA',
+    tabNfc: 'Estudio NFC y Stickers',
+    tabBrand: 'Lanzamiento y Marca',
+    tabVault: 'Boveda de Conexiones y Claves',
+    playbookBtn: 'Guia PDF',
+  },
+  pt: {
+    tourBtn: 'Tour Guiado Interativo',
+    hideTourBtn: 'Ocultar Tour',
+    tabOps: 'Operacoes e Aprovacoes',
+    tabAuto: 'Social e E-mail IA',
+    tabNfc: 'Estudio NFC e Adesivos',
+    tabBrand: 'Lancamento e Marca',
+    tabVault: 'Cofre de Conexoes e Chaves',
+    playbookBtn: 'Playbook PDF',
+  },
+} as const;
 
 interface OverviewResponse {
   sandboxActive: boolean;
@@ -94,8 +131,10 @@ interface OverviewResponse {
 }
 
 export function AdminCommandDesk() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
+  const tabCopy = ADMIN_TAB_COPY[lang] ?? ADMIN_TAB_COPY.en;
   const [activeTab, setActiveTab] = useState<AdminTab>('operations');
+  const [showTour, setShowTour] = useState<boolean>(true);
   const [overview, setOverview] = useState<OverviewResponse | null>(null);
   const [bannerForm, setBannerForm] = useState({
     headlineEn: '',
@@ -296,11 +335,19 @@ export function AdminCommandDesk() {
             >
               <RotateCcw className="h-3.5 w-3.5" /> Clean Reset
             </button>
+            <button
+              type="button"
+              onClick={() => setShowTour((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-glacial-500 px-3 py-2 font-sans text-xs font-bold text-white shadow-sm hover:bg-glacial-600"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              {showTour ? tabCopy.hideTourBtn : tabCopy.tourBtn}
+            </button>
             <a
-              href="/api/pdfs/operator-playbook"
+              href={`/api/pdfs/operator-playbook?lang=${lang}&autofill=1`}
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 font-sans text-xs font-bold text-white hover:bg-slate-800"
             >
-              <FileDown className="h-3.5 w-3.5 text-sky-300" /> Playbook PDF
+              <FileDown className="h-3.5 w-3.5 text-sky-300" /> {tabCopy.playbookBtn}
             </a>
           </div>
         </div>
@@ -316,7 +363,18 @@ export function AdminCommandDesk() {
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <Activity className="h-3.5 w-3.5" /> Operations & Approvals
+            <Activity className="h-3.5 w-3.5" /> {tabCopy.tabOps}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('automation')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === 'automation'
+                ? 'bg-slate-900 text-white'
+                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <Share2 className="h-3.5 w-3.5" /> {tabCopy.tabAuto}
           </button>
           <button
             type="button"
@@ -327,7 +385,7 @@ export function AdminCommandDesk() {
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <Nfc className="h-3.5 w-3.5" /> NFC & Sticker Studio
+            <Nfc className="h-3.5 w-3.5" /> {tabCopy.tabNfc}
           </button>
           <button
             type="button"
@@ -338,7 +396,7 @@ export function AdminCommandDesk() {
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <Building2 className="h-3.5 w-3.5" /> Launch & Brand Studio
+            <Building2 className="h-3.5 w-3.5" /> {tabCopy.tabBrand}
           </button>
           <button
             type="button"
@@ -349,7 +407,7 @@ export function AdminCommandDesk() {
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <KeyRound className="h-3.5 w-3.5" /> Connections & Keys Vault
+            <KeyRound className="h-3.5 w-3.5" /> {tabCopy.tabVault}
           </button>
         </div>
 
@@ -360,6 +418,22 @@ export function AdminCommandDesk() {
         )}
       </section>
 
+      {showTour && (
+        <AdminGuidedTour
+          onSelectTab={(tab) => setActiveTab(tab)}
+          onClose={() => setShowTour(false)}
+        />
+      )}
+
+      {activeTab === 'automation' && (
+        <AutomationAgentsPanel
+          onSwitchToVault={() => setActiveTab('vault')}
+          onStaged={(msg) => {
+            setActionMsg(msg);
+            loadAll().catch(() => undefined);
+          }}
+        />
+      )}
       {activeTab === 'nfc' && <NfcStickerStudio />}
       {activeTab === 'brand' && <BrandStudioPanel />}
       {activeTab === 'vault' && <VaultConnectionsDrawer />}

@@ -1,3 +1,4 @@
+import { PDFCheckBox, PDFDropdown, PDFTextField, type PDFForm } from 'pdf-lib';
 import {
   addLabeledCheckBox,
   addLabeledDropdown,
@@ -18,6 +19,8 @@ import {
   type UtilityProvider,
 } from '@/lib/finance/money';
 import { calculateReplacementEnergyRoi } from '@/lib/finance/roi';
+import { getPdfStrings } from './pdf-i18n';
+import type { UiLang } from '@/lib/i18n/dictionaries';
 
 export type PdfTemplateSlug =
   | 'proposal-quote'
@@ -85,6 +88,8 @@ export const PDF_TEMPLATE_CATALOG: PdfTemplateMeta[] = [
 
 export interface PdfGenerationOptions {
   brand: PdfBrandHeader;
+  lang?: UiLang;
+  aiAutofill?: boolean;
   homeownerName?: string;
   propertyAddress?: string;
   city?: string;
@@ -105,6 +110,94 @@ export interface PdfGenerationOptions {
   baseUrl?: string;
 }
 
+function applyAiAutofillToForm(form: PDFForm, options: PdfGenerationOptions): void {
+  const tr = getPdfStrings(options.lang);
+  const d = tr.aiDefaults;
+  const today = new Date().toISOString().slice(0, 10);
+  const homeowner = options.homeownerName?.trim() || d.homeownerName;
+  const address = options.propertyAddress?.trim() || d.propertyAddress;
+  const phone = options.phone?.trim() || d.phone;
+  const tech = options.techName?.trim() || d.techName;
+  const epaCert = options.epaCertNumber?.trim() || d.epaCert;
+  const model = options.modelNumber?.trim() || d.modelNumber;
+  const serial = options.serialNumber?.trim() || d.serialNumber;
+
+  const defaultsByName: Record<string, string> = {
+    prop_homeowner_name: homeowner,
+    prop_phone: phone,
+    prop_address: address,
+    proposed_install_date: today,
+    prop_scope_notes: d.propScopeNotes,
+    sig_homeowner: `${homeowner} (${d.signaturePlaceholder})`,
+    sig_homeowner_date: today,
+    sig_tech_name: `${tech} (${options.brand.licenseNumber})`,
+    diag_homeowner: homeowner,
+    diag_address: address,
+    diag_unit_model: model,
+    diag_unit_serial: serial,
+    diag_tech_name: tech,
+    diag_epa_cert: epaCert,
+    tel_superheat: '11.8 F',
+    tel_subcooling: '10.4 F',
+    tel_supply_temp: '54.2 F',
+    tel_return_temp: '74.3 F',
+    tel_delta_t: '20.1 F',
+    tel_static: '0.48 IWC',
+    tel_capacitor: '44.6 / 5.0 uF',
+    tel_amps: '14.2 A',
+    epa_ounces: '0 (Verified Balanced)',
+    epa_cylinder_serial: 'R454B-FL-8824',
+    diag_findings: d.diagFindings,
+    diag_recommendations: d.diagRecommendations,
+    diag_sig_tech: tech,
+    diag_sig_customer: homeowner,
+    diag_sig_time: '14:35 EST',
+    pass_model: model,
+    pass_serial: serial,
+    pass_install_date: today,
+    pass_warranty_exp: '2036-12-31',
+    pass_property: `${address}, ${options.city ?? 'Lake Nona'}, FL ${options.zipCode ?? '32827'}`,
+    club_member_name: homeowner,
+    club_phone: phone,
+    club_address: `${address}, ${options.city ?? 'Lake Nona'}, FL ${options.zipCode ?? '32827'}`,
+    club_spring_visit: 'March 15 - April 30',
+    club_fall_visit: 'October 1 - November 15',
+    club_signature: `${homeowner} (${d.signaturePlaceholder})`,
+    club_rep: tech,
+    op_unit_stickers: '25',
+    op_van_stickers: '6',
+    op_promo_signs: '10',
+    op_notes: `${options.brand.companyName} (${options.brand.licenseNumber}) AI Onboarding Verified: EN/ES/PT, Telnyx 24/7, Email/Social Approval Queue, and Android TWA ready.`,
+    op_owner_sign: `${options.brand.companyName} Dispatch Owner`,
+    op_go_live_date: today,
+  };
+
+  for (let row = 0; row < 5; row += 1) {
+    defaultsByName[`log_date_${row}`] = `202${6 - Math.floor(row / 2)}-${row % 2 === 0 ? '04' : '10'}-15`;
+    defaultsByName[`log_tech_${row}`] = tech.split(' ')[0] || 'Master Tech';
+    defaultsByName[`log_work_${row}`] = d.logWorkPerformed[row] ?? d.logWorkPerformed[0];
+    defaultsByName[`log_specs_${row}`] = 'DT 20.1F / 0.48 IWC';
+  }
+
+  for (const field of form.getFields()) {
+    const name = field.getName();
+    if (field instanceof PDFTextField) {
+      const current = field.getText()?.trim() ?? '';
+      if ((!current || current === '0') && defaultsByName[name]) {
+        field.setText(asciiSafe(defaultsByName[name]));
+      }
+    } else if (field instanceof PDFCheckBox) {
+      field.check();
+    } else if (field instanceof PDFDropdown && name === 'club_language') {
+      try {
+        field.select(d.preferredLangLabel);
+      } catch {
+        // Keep existing dropdown default if option label differs
+      }
+    }
+  }
+}
+
 export async function generateFillablePdf(
   slug: PdfTemplateSlug,
   options: PdfGenerationOptions
@@ -114,24 +207,30 @@ export async function generateFillablePdf(
     throw new Error(`Unknown PDF template slug: ${slug}`);
   }
 
+  const tr = getPdfStrings(options.lang);
+  const localizedFilename = tr.docSuffix
+    ? meta.filename.replace(/\.pdf$/i, `${tr.docSuffix}.pdf`)
+    : meta.filename;
+
   switch (slug) {
     case 'proposal-quote':
-      return { bytes: await buildProposalQuotePdf(options), filename: meta.filename };
+      return { bytes: await buildProposalQuotePdf(options), filename: localizedFilename };
     case 'diagnostic-epa':
-      return { bytes: await buildDiagnosticEpaPdf(options), filename: meta.filename };
+      return { bytes: await buildDiagnosticEpaPdf(options), filename: localizedFilename };
     case 'equipment-passport':
-      return { bytes: await buildEquipmentPassportPdf(options), filename: meta.filename };
+      return { bytes: await buildEquipmentPassportPdf(options), filename: localizedFilename };
     case 'comfort-club':
-      return { bytes: await buildComfortClubPdf(options), filename: meta.filename };
+      return { bytes: await buildComfortClubPdf(options), filename: localizedFilename };
     case 'operator-playbook':
-      return { bytes: await buildOperatorPlaybookPdf(options), filename: meta.filename };
+      return { bytes: await buildOperatorPlaybookPdf(options), filename: localizedFilename };
   }
 }
 
 async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uint8Array> {
+  const tr = getPdfStrings(options.lang);
   const ctx = await createPdfContext(
-    'Good / Better / Best HVAC Proposal & Rebate Worksheet',
-    'Central Florida Repair-First Proposal and 30% Federal Tax Credit Summary',
+    tr.proposal.metaTitle,
+    tr.proposal.metaSubject,
     options.brand
   );
 
@@ -162,12 +261,12 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
   let y = drawExecutiveHeader(
     ctx,
     p1,
-    'PROPOSAL WORKSHEET',
-    'Repair-First Good / Better / Best Options & Rebate Summary',
-    'Transparent side-by-side pricing engineered for Central Florida cooling runtime and utility incentives.'
+    tr.proposal.p1Badge,
+    tr.proposal.p1Title,
+    tr.proposal.p1Subtitle
   );
 
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '1. Homeowner, Property & System Profile');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.proposal.s1);
   addLabeledTextField(ctx, p1, {
     name: 'prop_homeowner_name',
     label: 'Homeowner / Contact Name',
@@ -221,12 +320,12 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y -= 52;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '2. Side-by-Side Upfront Pricing Options (Fillable & Editable)');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.proposal.s2);
 
   const tiers = [
-    { q: good, x: 36, accent: PDF_COLORS.slate700, tag: 'OPTION A - GOOD' },
-    { q: better, x: 220, accent: PDF_COLORS.dispatch, tag: 'OPTION B - BETTER' },
-    { q: best, x: 404, accent: PDF_COLORS.glacial, tag: 'OPTION C - BEST' },
+    { q: good, x: 36, accent: PDF_COLORS.slate700, tag: tr.proposal.optionTags[0] },
+    { q: better, x: 220, accent: PDF_COLORS.dispatch, tag: tr.proposal.optionTags[1] },
+    { q: best, x: 404, accent: PDF_COLORS.glacial, tag: tr.proposal.optionTags[2] },
   ];
 
   for (const item of tiers) {
@@ -369,12 +468,12 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
   let y2 = drawExecutiveHeader(
     ctx,
     p2,
-    'INCENTIVES & SIGN-OFF',
-    'Incentive Breakdown, Hurricane Compliance & Customer Authorization',
-    'Complete or adjust optional upgrades, payment preference, and sign-off below.'
+    tr.proposal.p2Badge,
+    tr.proposal.p2Title,
+    tr.proposal.p2Subtitle
   );
 
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '3. 2026 Tax Credit, Utility Rebate & Code Compliance Checklist');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.proposal.s3);
   addLabeledTextField(ctx, p2, {
     name: 'inc_federal_25c',
     label: '30% Federal IRA 25C Tax Credit (Capped $2,000)',
@@ -431,7 +530,7 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y2 -= 96;
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '4. Scope Notes & Payment / Financing Selection');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.proposal.s4);
   addLabeledDropdown(ctx, p2, {
     name: 'payment_method',
     label: 'Preferred Payment / Financing Option',
@@ -466,7 +565,7 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y2 -= 120;
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '5. Homeowner & Master Technician Authorization');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.proposal.s5);
   addLabeledTextField(ctx, p2, {
     name: 'sig_homeowner',
     label: 'Homeowner Signature / Typed Full Name',
@@ -493,14 +592,18 @@ async function buildProposalQuotePdf(options: PdfGenerationOptions): Promise<Uin
     defaultValue: options.techName ?? options.brand.licenseNumber,
   });
 
+  if (options.aiAutofill) {
+    applyAiAutofillToForm(ctx.form, options);
+  }
   drawFooter(ctx, p2, 2, 2, 'PROP-2026');
   return ctx.doc.save();
 }
 
 async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uint8Array> {
+  const tr = getPdfStrings(options.lang);
   const ctx = await createPdfContext(
-    'Field Diagnostic & EPA 2026 Refrigerant Compliance Report',
-    'HVAC Telemetry, Airflow, Electrical & EPA Section 608 Log',
+    tr.diagnostic.metaTitle,
+    tr.diagnostic.metaSubject,
     options.brand
   );
 
@@ -509,12 +612,12 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   let y = drawExecutiveHeader(
     ctx,
     p1,
-    'FIELD DIAGNOSTIC',
-    'Digital HVAC Diagnostic & Airflow Verification Report',
-    'Precision superheat, subcooling, delta-T, static pressure, and electrical safety record.'
+    tr.diagnostic.p1Badge,
+    tr.diagnostic.p1Title,
+    tr.diagnostic.p1Subtitle
   );
 
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '1. Job Site, Equipment & Technician Credentials');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.diagnostic.s1);
   addLabeledTextField(ctx, p1, {
     name: 'diag_homeowner',
     label: 'Homeowner / Property Name',
@@ -575,7 +678,7 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y -= 52;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '2. Refrigeration Circuit & Airflow Telemetry Readings');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.diagnostic.s2);
 
   const metrics = [
     { name: 'tel_superheat', label: 'Superheat (F)', def: '' },
@@ -606,7 +709,7 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y -= 152;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '3. Mechanical, Condensate & Surge Protection Inspection');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.diagnostic.s3);
   addLabeledCheckBox(ctx, p1, {
     name: 'chk_float_switch',
     label: 'Primary & Auxiliary Condensate Float Switches Tested & Functional',
@@ -647,12 +750,12 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   let y2 = drawExecutiveHeader(
     ctx,
     p2,
-    'EPA 608 / A2L LOG',
-    'EPA Section 608 Refrigerant & 2026 A2L Safety Compliance Log',
-    'Supports R-454B, R-32, R-410A, and legacy R-22 recovery, charging, and leak-check tracking.'
+    tr.diagnostic.p2Badge,
+    tr.diagnostic.p2Title,
+    tr.diagnostic.p2Subtitle
   );
 
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '4. 2026 HFC Transition & Refrigerant Cylinder Log');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.diagnostic.s4);
   addLabeledDropdown(ctx, p2, {
     name: 'epa_refrigerant_type',
     label: 'Refrigerant Type',
@@ -704,7 +807,7 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y2 -= 54;
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '5. Technician Diagnostic Findings & Homeowner Recommendations');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.diagnostic.s5);
   addLabeledMultilineField(ctx, p2, {
     name: 'diag_findings',
     label: 'Detailed Mechanical Observations & Corrective Actions',
@@ -725,7 +828,7 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
   });
 
   y2 -= 120;
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '6. Final Verification & Customer Acknowledgment');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.diagnostic.s6);
   addLabeledTextField(ctx, p2, {
     name: 'diag_sig_tech',
     label: 'Technician Signature',
@@ -751,14 +854,18 @@ async function buildDiagnosticEpaPdf(options: PdfGenerationOptions): Promise<Uin
     height: 24,
   });
 
+  if (options.aiAutofill) {
+    applyAiAutofillToForm(ctx.form, options);
+  }
   drawFooter(ctx, p2, 2, 2, 'DIAG-EPA-2026');
   return ctx.doc.save();
 }
 
 async function buildEquipmentPassportPdf(options: PdfGenerationOptions): Promise<Uint8Array> {
+  const tr = getPdfStrings(options.lang);
   const ctx = await createPdfContext(
-    'Equipment Health Passport & Warranty Certificate',
-    'Permanent Residential Air Handler and Condenser Specification Record',
+    tr.passport.metaTitle,
+    tr.passport.metaSubject,
     options.brand
   );
 
@@ -766,12 +873,12 @@ async function buildEquipmentPassportPdf(options: PdfGenerationOptions): Promise
   let y = drawExecutiveHeader(
     ctx,
     p1,
-    'HEALTH PASSPORT',
-    'Equipment Health Passport & Protection Certificate',
-    'Attach inside air-handler closet or file with home closing records for instant warranty & NFC lookup.'
+    tr.passport.p1Badge,
+    tr.passport.p1Title,
+    tr.passport.p1Subtitle
   );
 
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '1. Registered HVAC System Specifications');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.passport.s1);
   const specs = [
     { name: 'pass_unit_label', label: 'Unit Location / Label', def: options.unitLabel ?? 'Main Home Split Heat Pump' },
     { name: 'pass_manufacturer', label: 'Manufacturer / Brand', def: 'Carrier / Trane / Bosch' },
@@ -801,7 +908,7 @@ async function buildEquipmentPassportPdf(options: PdfGenerationOptions): Promise
   });
 
   y -= 242;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '2. Verified Bi-Annual Service & Filter Replacement Log');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.passport.s2);
 
   for (let row = 0; row < 5; row += 1) {
     const ry = y - 22 - row * 32;
@@ -863,14 +970,18 @@ async function buildEquipmentPassportPdf(options: PdfGenerationOptions): Promise
     { x: 46, y: y - 35, size: 8.5, font: ctx.fontRegular, color: PDF_COLORS.slate700 }
   );
 
+  if (options.aiAutofill) {
+    applyAiAutofillToForm(ctx.form, options);
+  }
   drawFooter(ctx, p1, 1, 1, 'PASS-2026');
   return ctx.doc.save();
 }
 
 async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8Array> {
+  const tr = getPdfStrings(options.lang);
   const ctx = await createPdfContext(
-    'Comfort Club Preventive Maintenance Agreement',
-    'Central Florida Bi-Annual Precision Tune-Up and Filter Plan',
+    tr.comfortClub.metaTitle,
+    tr.comfortClub.metaSubject,
     options.brand
   );
 
@@ -878,12 +989,12 @@ async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8
   let y = drawExecutiveHeader(
     ctx,
     p1,
-    'COMFORT CLUB',
-    'Comfort Club Preventive Maintenance Agreement',
-    'Bi-annual Central Florida cooling tune-ups, filter reminders, and priority heatwave emergency dispatch.'
+    tr.comfortClub.p1Badge,
+    tr.comfortClub.p1Title,
+    tr.comfortClub.p1Subtitle
   );
 
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '1. Homeowner Enrollment & Filter Specifications');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.comfortClub.s1);
   addLabeledTextField(ctx, p1, {
     name: 'club_member_name',
     label: 'Member Full Name',
@@ -929,7 +1040,7 @@ async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8
   });
 
   y -= 54;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '2. Select Membership Plan Tier');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.comfortClub.s2);
   addLabeledCheckBox(ctx, p1, {
     name: 'club_tier_essential',
     label: 'Essential Care ($19.00/mo) - 2 Precision Tune-Ups/Yr + 15% Repair Savings + Filter Alerts',
@@ -945,7 +1056,7 @@ async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8
   });
 
   y -= 66;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '3. 12-Point Central Florida Precision Tune-Up Checklist');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.comfortClub.s3);
   const checks = [
     'Superheat & subcooling charge verification',
     'Supply / return delta-T measurement',
@@ -974,7 +1085,7 @@ async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8
   });
 
   y -= 160;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '4. Scheduling & Member Authorization');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.comfortClub.s4);
   addLabeledTextField(ctx, p1, {
     name: 'club_spring_visit',
     label: 'Spring Pre-Heatwave Window',
@@ -1016,14 +1127,18 @@ async function buildComfortClubPdf(options: PdfGenerationOptions): Promise<Uint8
     height: 24,
   });
 
+  if (options.aiAutofill) {
+    applyAiAutofillToForm(ctx.form, options);
+  }
   drawFooter(ctx, p1, 1, 1, 'CLUB-2026');
   return ctx.doc.save();
 }
 
 async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<Uint8Array> {
+  const tr = getPdfStrings(options.lang);
   const ctx = await createPdfContext(
-    'HVAC Operator Launch Playbook & Setup Workbook',
-    'Complete Deployment, API Vault, NFC Provisioning and Play Store Checklist',
+    tr.operatorPlaybook.metaTitle,
+    tr.operatorPlaybook.metaSubject,
     options.brand
   );
 
@@ -1032,12 +1147,12 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
   let y = drawExecutiveHeader(
     ctx,
     p1,
-    'LAUNCH PLAYBOOK',
-    'Operator Launch Playbook & Production Readiness Workbook',
-    'Step-by-step go-live checklist for deploying a Central Florida HVAC branch in one click.'
+    tr.operatorPlaybook.p1Badge,
+    tr.operatorPlaybook.p1Title,
+    tr.operatorPlaybook.p1Subtitle
   );
 
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '1. Branch Identity & Cloud Environment Verification');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.operatorPlaybook.s1);
   addLabeledTextField(ctx, p1, {
     name: 'op_company',
     label: 'Company Brand Name',
@@ -1064,7 +1179,7 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
   });
 
   y -= 52;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '2. Connections & Keys Vault Onboarding Checklist (/admin)');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.operatorPlaybook.s2);
   const vaultSteps = [
     'VAULT_MASTER_KEY and AUTH_SESSION_SECRET (32+ chars) configured in host environment',
     'PostgreSQL database connected and migrations 0001 + 0002 applied',
@@ -1084,7 +1199,7 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
   });
 
   y -= 196;
-  y = drawSectionHeading(ctx, p1, 36, y, 540, '3. Physical NFC & Printable QR Sticker Rollout');
+  y = drawSectionHeading(ctx, p1, 36, y, 540, tr.operatorPlaybook.s3);
   addLabeledTextField(ctx, p1, {
     name: 'op_unit_stickers',
     label: 'Air Handler NFC Stickers Minted',
@@ -1117,12 +1232,12 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
   let y2 = drawExecutiveHeader(
     ctx,
     p2,
-    'GO-LIVE SIGN-OFF',
-    'Autonomous Agents, Play Store Packaging & Owner Sign-Off',
-    'Verify compliance gates, review hold rules, and Android field distribution before launch.'
+    tr.operatorPlaybook.p2Badge,
+    tr.operatorPlaybook.p2Title,
+    tr.operatorPlaybook.p2Subtitle
   );
 
-  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, '4. Autonomous Agents & Google Play Store Checklist');
+  y2 = drawSectionHeading(ctx, p2, 36, y2, 540, tr.operatorPlaybook.s4);
   const launchChecks = [
     'Tested 60-second No-Cool Triage in EN / ES / PT and confirmed Approval Queue hold',
     'Verified Telnyx missed-call text-back stages reply into Outbound Approval Queue',
@@ -1177,6 +1292,9 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
     defaultValue: 'v1.0.0',
   });
 
+  if (options.aiAutofill) {
+    applyAiAutofillToForm(ctx.form, options);
+  }
   drawFooter(ctx, p2, 2, 2, 'OPS-PLAYBOOK');
   return ctx.doc.save();
 }

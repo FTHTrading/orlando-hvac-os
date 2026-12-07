@@ -27,6 +27,9 @@ export type ApprovalChannel =
   | 'social_ig'
   | 'social_fb'
   | 'gbp_post'
+  | 'social_yt'
+  | 'social_tiktok'
+  | 'social_linkedin'
   | 'review_sms';
 
 export interface HvacUnitRecord {

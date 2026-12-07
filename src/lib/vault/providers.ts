@@ -56,15 +56,21 @@ export const VAULT_PROVIDER_DEFINITIONS: VaultProviderDefinition[] = [
   },
   {
     providerKey: 'social_comms',
-    title: 'Social Proof & Email SMTP',
-    description: 'Instagram/Facebook visual proof publishing and transactional email delivery.',
+    title: 'Social Media & Email Automation',
+    description:
+      'Instagram, Facebook, YouTube Shorts, TikTok, LinkedIn publishing and SMTP / Resend email automation.',
     fields: [
       { key: 'metaAccessToken', label: 'Meta Graph Access Token', secret: true, placeholder: 'EAAG...' },
       { key: 'instagramBusinessId', label: 'Instagram Business Account ID', secret: false, placeholder: '17841...' },
       { key: 'facebookPageId', label: 'Facebook Page ID', secret: false, placeholder: '10492...' },
+      { key: 'youtubeChannelId', label: 'YouTube Channel ID', secret: false, placeholder: 'UC...' },
+      { key: 'tiktokHandle', label: 'TikTok Business Handle', secret: false, placeholder: '@climatecraftfl' },
+      { key: 'linkedinOrgId', label: 'LinkedIn Organization ID', secret: false, placeholder: 'urn:li:organization:...' },
+      { key: 'emailFromAddress', label: 'Sender Email Address', secret: false, placeholder: 'dispatch@climatecraftfl.com' },
+      { key: 'resendApiKey', label: 'Resend / Email API Key (Optional)', secret: true, placeholder: 're_...' },
       { key: 'smtpHost', label: 'SMTP Server Host', secret: false, placeholder: 'smtp.postmarkapp.com' },
       { key: 'smtpUser', label: 'SMTP Username', secret: false, placeholder: 'dispatch@climatecraftfl.com' },
-      { key: 'smtpPass', label: 'SMTP Password / Token', secret: true, placeholder: '••••••••••••' },
+      { key: 'smtpPass', label: 'SMTP Password', secret: true, placeholder: '••••••••••••' },
     ],
   },
   {
