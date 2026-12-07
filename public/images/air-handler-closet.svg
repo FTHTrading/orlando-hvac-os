@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" rx="24" fill="#EFF4F9"/>
+  <rect x="44" y="36" width="712" height="488" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Supply Plenum & Mastic Sealed Ducts -->
+  <path d="M275 84 H525 L500 170 H300 L275 84Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+  <path d="M295 170 H505" stroke="#94A3B8" stroke-width="6" stroke-dasharray="10 6"/>
+  <!-- Vertical Variable-Speed Air Handler -->
+  <rect x="290" y="174" width="220" height="274" rx="12" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <line x1="290" y1="264" x2="510" y2="264" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="290" y1="382" x2="510" y2="382" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Filter Rack -->
+  <rect x="308" y="394" width="184" height="36" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="348" y="417" fill="#0F172A" font-family="monospace" font-size="13" font-weight="700">MERV-11 20x25x1</text>
+  <!-- Copper lines & PVC Condensate + Float Switch -->
+  <path d="M510 218 H610 V455" stroke="#0284C7" stroke-width="9" stroke-linecap="round"/>
+  <path d="M510 240 H584 V455" stroke="#E8731C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M290 352 H195 V460 H260" stroke="#0EA5E9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="172" y="318" width="46" height="44" rx="8" fill="#FFF7ED" stroke="#E8731C" stroke-width="2.5"/>
+  <circle cx="195" cy="340" r="7" fill="#E8731C"/>
+  <!-- NFC Service Passport Tag -->
+  <rect x="314" y="196" width="84" height="44" rx="8" fill="#0F172A"/>
+  <circle cx="334" cy="218" r="8" stroke="#38BDF8" stroke-width="2"/>
+  <text x="349" y="222" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">NFC TAG</text>
+  <text x="412" y="222" fill="#0284C7" font-family="monospace" font-size="12" font-weight="700">DELTA-T 20.1F</text>
+  <!-- Drain pan -->
+  <rect x="260" y="448" width="280" height="22" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+</svg>

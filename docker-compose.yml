@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: orlando_hvac_os
+      POSTGRES_USER: climatecraft
+      POSTGRES_PASSWORD: climatecraft_local_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - hvac_pg_data:/var/lib/postgresql/data
+      - ./db/migrations/0001_initial_hvac_os.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/migrations/0002_brand_studio.sql:/docker-entrypoint-initdb.d/02-brand.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U climatecraft -d orlando_hvac_os"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://climatecraft:climatecraft_local_pass@postgres:5432/orlando_hvac_os
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:-replace_with_32_char_master_key_for_prod}
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:-replace_with_32_char_session_secret}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+
+volumes:
+  hvac_pg_data:

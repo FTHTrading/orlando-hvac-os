@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9EFF6"/>
+      <stop offset="55%" stop-color="#F7F9FB"/>
+      <stop offset="100%" stop-color="#DCEAF7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E2EDF8" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="cyanFlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" rx="28" fill="url(#sky)"/>
+  <!-- Architectural grid -->
+  <path d="M0 520 H960 M0 440 H960 M160 0 V640 M320 0 V640 M480 0 V640 M640 0 V640 M800 0 V640" stroke="#0F172A" stroke-opacity="0.045" stroke-width="1"/>
+  <!-- Florida residence silhouette -->
+  <path d="M90 480 V245 L330 145 L580 245 V480 H90Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M72 252 L330 138 L598 252" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="155" y="295" width="135" height="115" rx="10" fill="#E2EDF8" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M222 295 V410 M155 352 H290" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="350" y="305" width="90" height="175" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="424" cy="392" r="5" fill="#0284C7"/>
+  <!-- Airflow curves inside home -->
+  <path d="M180 235 C255 205, 345 265, 435 230" stroke="url(#cyanFlow)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M195 260 C270 230, 360 290, 455 255" stroke="url(#cyanFlow)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Hurricane concrete pad + high-efficiency heat pump condenser -->
+  <rect x="615" y="458" width="235" height="24" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+  <rect x="636" y="268" width="194" height="190" rx="14" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <rect x="652" y="286" width="116" height="154" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Condenser fan grille -->
+  <circle cx="710" cy="363" r="50" fill="#0F172A" fill-opacity="0.06" stroke="#334155" stroke-width="2"/>
+  <circle cx="710" cy="363" r="34" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="710" cy="363" r="10" fill="#0284C7"/>
+  <path d="M710 318 C725 338, 725 348, 710 353 C695 348, 695 338, 710 318Z" fill="#0F172A" fill-opacity="0.72"/>
+  <path d="M755 363 C735 378, 725 378, 720 363 C725 348, 735 348, 755 363Z" fill="#0F172A" fill-opacity="0.72"/>
+  <path d="M710 408 C695 388, 695 378, 710 373 C725 378, 725 388, 710 408Z" fill="#0F172A" fill-opacity="0.72"/>
+  <path d="M665 363 C685 348, 695 348, 700 363 C695 378, 685 378, 665 363Z" fill="#0F172A" fill-opacity="0.72"/>
+  <!-- Service disconnect & copper line set -->
+  <rect x="780" y="294" width="34" height="44" rx="5" fill="#E9EFF6" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="797" cy="316" r="6" fill="#0284C7"/>
+  <path d="M636 420 H580 V340" stroke="#0284C7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M636 436 H564 V340" stroke="#E8731C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass telemetry card -->
+  <rect x="615" y="112" width="255" height="114" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="637" y="136" width="10" height="10" rx="5" fill="#0284C7"/>
+  <text x="657" y="146" fill="#0F172A" font-family="system-ui, sans-serif" font-size="15" font-weight="700">18.5 SEER2 INVERTER</text>
+  <text x="637" y="176" fill="#334155" font-family="monospace" font-size="14">R-454B READY | HURRICANE PAD</text>
+  <text x="637" y="204" fill="#0284C7" font-family="monospace" font-size="14" font-weight="700">ORANGE / OSCEOLA / SEMINOLE</text>
+</svg>
