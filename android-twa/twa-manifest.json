@@ -1,0 +1,28 @@
+{
+  "packageId": "com.climatecraftfl.hvacos",
+  "host": "app.climatecraftfl.com",
+  "name": "Central Florida Climate Craft",
+  "launcherName": "ClimateCraft",
+  "display": "standalone",
+  "themeColor": "#0284C7",
+  "navigationColor": "#0F172A",
+  "backgroundColor": "#E9EFF6",
+  "startUrl": "/",
+  "iconUrl": "https://app.climatecraftfl.com/icons/icon-512.svg",
+  "maskableIconUrl": "https://app.climatecraftfl.com/icons/icon-512.svg",
+  "enableNotifications": true,
+  "shortcuts": [
+    {
+      "name": "Emergency AC Triage",
+      "shortName": "Emergency",
+      "url": "https://app.climatecraftfl.com/#triage"
+    },
+    {
+      "name": "Field Tech Mode",
+      "shortName": "Tech Mode",
+      "url": "https://app.climatecraftfl.com/tech"
+    }
+  ],
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1
+}
