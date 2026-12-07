@@ -3,29 +3,28 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Layers, ShieldCheck, Wrench } from 'lucide-react';
-import {
-  HVAC_LIFECYCLE_SCENARIOS,
-  type LifecycleCategory,
-} from '@/lib/hvac/scenarios';
+import { type LifecycleCategory } from '@/lib/hvac/scenarios';
 import { LiquidGlassCard } from '@/components/ui/LiquidGlassCard';
+import { useI18n } from '@/components/I18nProvider';
+import { getLocalizedLifecycleScenarios, getSiteCopy } from '@/lib/i18n/site-copy';
 
 export function HvacRealWorldLifecycle() {
+  const { lang } = useI18n();
+  const copy = getSiteCopy(lang).lifecycle;
+  const scenarios = getLocalizedLifecycleScenarios(lang);
   const [filter, setFilter] = useState<'all' | LifecycleCategory>('all');
-  const [selectedId, setSelectedId] = useState<string>(HVAC_LIFECYCLE_SCENARIOS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(scenarios[0].id);
 
   const visible =
-    filter === 'all'
-      ? HVAC_LIFECYCLE_SCENARIOS
-      : HVAC_LIFECYCLE_SCENARIOS.filter((s) => s.category === filter);
+    filter === 'all' ? scenarios : scenarios.filter((s) => s.category === filter);
 
-  const activeStage =
-    visible.find((s) => s.id === selectedId) ?? visible[0] ?? HVAC_LIFECYCLE_SCENARIOS[0];
+  const activeStage = visible.find((s) => s.id === selectedId) ?? visible[0] ?? scenarios[0];
 
   const tabs: Array<{ id: 'all' | LifecycleCategory; label: string }> = [
-    { id: 'all', label: 'All 8 Scenarios' },
-    { id: 'emergency', label: 'Emergency Failures' },
-    { id: 'technical', label: 'EPA & Technical' },
-    { id: 'longevity', label: 'Storm & Longevity' },
+    { id: 'all', label: copy.tabs.all },
+    { id: 'emergency', label: copy.tabs.emergency },
+    { id: 'technical', label: copy.tabs.technical },
+    { id: 'longevity', label: copy.tabs.longevity },
   ];
 
   return (
@@ -33,14 +32,12 @@ export function HvacRealWorldLifecycle() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-            <Layers className="h-3.5 w-3.5" /> Real-World Central Florida HVAC Lifecycle
+            <Layers className="h-3.5 w-3.5" /> {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            Everything an HVAC System Goes Through — Handled Inside One OS
+            {copy.title}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Select any real-world failure, EPA 2026 refrigerant compliance workflow, storm surge scenario, or 10-year maintenance milestone below.
-          </p>
+          <p className="mt-1 text-sm text-slate-600">{copy.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200/80 bg-white/75 p-1">
@@ -81,7 +78,7 @@ export function HvacRealWorldLifecycle() {
                       className="h-full w-full object-cover"
                     />
                     <span className="absolute left-2.5 top-2.5 rounded-lg bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-bold text-sky-300 backdrop-blur-sm">
-                      STAGE {stage.stageNumber} | {stage.category.toUpperCase()}
+                      {copy.stagePrefix} {stage.stageNumber} | {copy.categories[stage.category]}
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-sm font-bold text-slate-900">
@@ -90,7 +87,7 @@ export function HvacRealWorldLifecycle() {
                   <p className="mt-1 line-clamp-2 text-xs text-slate-600">{stage.subtitle}</p>
                 </div>
                 <div className="mt-3 flex items-center justify-between font-mono text-[11px] font-bold text-glacial-600">
-                  <span>{isSelected ? 'ACTIVE BRIEFING' : 'Inspect Stage'}</span>
+                  <span>{isSelected ? copy.activeBriefing : copy.inspectStage}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </div>
               </button>
@@ -111,7 +108,7 @@ export function HvacRealWorldLifecycle() {
         <div className="space-y-3 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-bold uppercase text-glacial-600">
-              STAGE {activeStage.stageNumber} BRIEFING
+              {copy.stagePrefix} {activeStage.stageNumber} {copy.briefingSuffix}
             </span>
             <Link
               href={activeStage.ctaHref}
@@ -123,18 +120,18 @@ export function HvacRealWorldLifecycle() {
           <h3 className="font-display text-xl font-bold text-slate-900">{activeStage.title}</h3>
           <div className="grid gap-3 text-xs sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
-              <div className="font-bold uppercase text-dispatch-600">Homeowner Symptom</div>
+              <div className="font-bold uppercase text-dispatch-600">{copy.symptomLabel}</div>
               <p className="mt-1 text-slate-700">{activeStage.homeownerSymptom}</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
               <div className="flex items-center gap-1 font-bold uppercase text-glacial-600">
-                <Wrench className="h-3.5 w-3.5" /> Master Tech Spec
+                <Wrench className="h-3.5 w-3.5" /> {copy.techSpecLabel}
               </div>
               <p className="mt-1 text-slate-700">{activeStage.techTargetSpec}</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
               <div className="flex items-center gap-1 font-bold uppercase text-emerald-700">
-                <ShieldCheck className="h-3.5 w-3.5" /> Automated OS Flow
+                <ShieldCheck className="h-3.5 w-3.5" /> {copy.osFlowLabel}
               </div>
               <p className="mt-1 text-slate-700">{activeStage.osWorkflow}</p>
             </div>

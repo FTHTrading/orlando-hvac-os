@@ -3,17 +3,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Activity, Cpu, Wind } from 'lucide-react';
-import {
-  HVAC_SIMULATION_MODES,
-  type HvacSimModeId,
-} from '@/lib/hvac/scenarios';
+import { type HvacSimModeId } from '@/lib/hvac/scenarios';
+import { useI18n } from '@/components/I18nProvider';
+import { getLocalizedSimulationModes, getSiteCopy } from '@/lib/i18n/site-copy';
 
 export function LiquidGlassHvacScene({ compact = false }: { compact?: boolean }) {
+  const { lang } = useI18n();
+  const sceneCopy = getSiteCopy(lang).scene3d;
+  const modes = getLocalizedSimulationModes(lang);
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeModeId, setActiveModeId] = useState<HvacSimModeId>('inverter_cooling');
   const [webglReady, setWebglReady] = useState(true);
-  const activeMode =
-    HVAC_SIMULATION_MODES.find((m) => m.id === activeModeId) ?? HVAC_SIMULATION_MODES[0];
+  const activeMode = modes.find((m) => m.id === activeModeId) ?? modes[0];
 
   const modeRef = useRef(activeMode);
   modeRef.current = activeMode;
@@ -275,14 +276,14 @@ export function LiquidGlassHvacScene({ compact = false }: { compact?: boolean })
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 font-mono text-[11px] font-bold text-sky-300">
-            <Cpu className="h-3.5 w-3.5" /> 3D INTERACTIVE LIQUID GLASS HVAC CORE
+            <Cpu className="h-3.5 w-3.5" /> {sceneCopy.badge}
           </span>
           <h2 className="mt-2 font-display text-xl font-bold text-slate-900 sm:text-2xl">
-            Live Thermal Airflow, Coil & Fault State Visualizer
+            {sceneCopy.title}
           </h2>
         </div>
         <span className="rounded-xl border border-slate-200/80 bg-white/80 px-3 py-1.5 font-mono text-[11px] font-bold text-slate-700">
-          3D Interactive Engineering Simulation
+          {sceneCopy.simBadge}
         </span>
       </div>
 
@@ -296,7 +297,7 @@ export function LiquidGlassHvacScene({ compact = false }: { compact?: boolean })
             />
           ) : (
             <div className="flex h-[300px] items-center justify-center p-6 text-center text-xs text-slate-300">
-              WebGL preview unavailable on this device; engineering telemetry specs remain active on the right.
+              {sceneCopy.webglFallback}
             </div>
           )}
 
@@ -306,25 +307,25 @@ export function LiquidGlassHvacScene({ compact = false }: { compact?: boolean })
               {activeMode.statusTag}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/75 px-3 py-1 font-mono text-[10px] font-bold text-amber-300 backdrop-blur-md">
-              <Wind className="h-3 w-3" /> WARM INTAKE -&gt; CONDITIONED SUPPLY
+              <Wind className="h-3 w-3" /> {sceneCopy.airflowBanner}
             </span>
           </div>
 
           <div className="pointer-events-none absolute inset-x-3 bottom-3 grid grid-cols-4 gap-2">
             <div className="rounded-xl bg-slate-950/80 px-2.5 py-2 font-mono text-[11px] text-white backdrop-blur-md">
-              <div className="text-[9px] text-slate-400">DELTA-T</div>
+              <div className="text-[9px] text-slate-400">{sceneCopy.hudDeltaT}</div>
               <div className="font-bold text-sky-300">{activeMode.deltaT}</div>
             </div>
             <div className="rounded-xl bg-slate-950/80 px-2.5 py-2 font-mono text-[11px] text-white backdrop-blur-md">
-              <div className="text-[9px] text-slate-400">STATIC</div>
+              <div className="text-[9px] text-slate-400">{sceneCopy.hudStatic}</div>
               <div className="font-bold text-white">{activeMode.staticPressure}</div>
             </div>
             <div className="rounded-xl bg-slate-950/80 px-2.5 py-2 font-mono text-[11px] text-white backdrop-blur-md">
-              <div className="text-[9px] text-slate-400">SUPERHEAT</div>
+              <div className="text-[9px] text-slate-400">{sceneCopy.hudSuperheat}</div>
               <div className="font-bold text-amber-300">{activeMode.superheat}</div>
             </div>
             <div className="rounded-xl bg-slate-950/80 px-2.5 py-2 font-mono text-[11px] text-white backdrop-blur-md">
-              <div className="text-[9px] text-slate-400">SUBCOOL</div>
+              <div className="text-[9px] text-slate-400">{sceneCopy.hudSubcool}</div>
               <div className="font-bold text-emerald-300">{activeMode.subcooling}</div>
             </div>
           </div>
@@ -334,10 +335,10 @@ export function LiquidGlassHvacScene({ compact = false }: { compact?: boolean })
         <div className="space-y-2.5 lg:col-span-5">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
             <Activity className="h-3.5 w-3.5 text-glacial-500" />
-            Select Real-World HVAC Condition to Morph 3D Core
+            {sceneCopy.selectorPrompt}
           </div>
           <div className="grid grid-cols-2 gap-2">
-            {HVAC_SIMULATION_MODES.map((m) => {
+            {modes.map((m) => {
               const selected = m.id === activeModeId;
               return (
                 <button

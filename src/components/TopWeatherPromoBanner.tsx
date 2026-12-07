@@ -53,7 +53,7 @@ export function TopWeatherPromoBanner() {
       : lang === 'pt'
         ? banner.headlinePt
         : banner.headlineEn
-    : '95F Heatwave AC Precision Tune-Up $69 | Up to 30% Federal Tax Credit + OUC/Duke Rebates';
+    : t.promoFallbackHeadline;
 
   const ctaText = banner
     ? lang === 'es'
@@ -61,7 +61,7 @@ export function TopWeatherPromoBanner() {
       : lang === 'pt'
         ? banner.ctaPt
         : banner.ctaEn
-    : 'Claim $69 Tune-Up';
+    : t.promoFallbackCta;
 
   const isStorm = weather?.mode === 'STORM_ALERT';
   const isHeat = weather?.mode === 'HEAT_ADVISORY';

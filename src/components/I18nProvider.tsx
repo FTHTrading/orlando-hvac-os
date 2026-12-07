@@ -25,6 +25,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = (next: UiLang) => {
     setLangState(next);
     window.localStorage.setItem('climatecraft_lang', next);

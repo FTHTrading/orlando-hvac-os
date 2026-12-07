@@ -16,6 +16,7 @@ import {
 import { useI18n } from '@/components/I18nProvider';
 import { useBrand } from '@/components/BrandProvider';
 import { LiquidGlassCard } from '@/components/ui/LiquidGlassCard';
+import { getSiteCopy } from '@/lib/i18n/site-copy';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms?: string[];
@@ -26,59 +27,10 @@ interface BeforeInstallPromptEvent extends Event {
 type OsPlatform = 'android' | 'ios' | 'desktop';
 type AppRoleTarget = 'homeowner' | 'tech' | 'admin';
 
-const ROLE_TARGETS: Array<{ id: AppRoleTarget; label: string; path: string; note: string }> = [
-  {
-    id: 'homeowner',
-    label: 'Homeowner App',
-    path: '/?view=homeowner#download-app',
-    note: '60s No-Cool triage, upfront Good/Better/Best pricing, live dispatch map & Comfort Club.',
-  },
-  {
-    id: 'tech',
-    label: 'Field Tech Tablet',
-    path: '/tech',
-    note: 'Offline attic checklists, EPA 2026 A2L refrigerant logging, superheat/subcooling & fault AI.',
-  },
-  {
-    id: 'admin',
-    label: 'Dispatch Desk',
-    path: '/admin',
-    note: 'Owner command board, ZIP demand heatmap, approvals, Brand Studio & NFC/QR stickers.',
-  },
-];
-
-const OS_GUIDES: Record<
-  OsPlatform,
-  {
-    label: string;
-    badge: string;
-    steps: string[];
-  }
-> = {
-  android: {
-    label: 'Android / Chrome',
-    badge: '1-Tap Native Install',
-    steps: [
-      'Tap "Download & Install App Now" above (or open Chrome menu -> Install app).',
-      'Confirm "Install" — the app lands on your Android home screen with offline attic sync and Google Play TWA support.',
-    ],
-  },
-  ios: {
-    label: 'iPhone & iPad',
-    badge: 'Safari Add to Home Screen',
-    steps: [
-      'Open this page in Safari and tap the Share icon in the bottom/top toolbar.',
-      'Scroll down and tap "Add to Home Screen", then tap "Add" for full-screen native app launch.',
-    ],
-  },
-  desktop: {
-    label: 'Windows & Mac',
-    badge: 'Desktop Standalone App',
-    steps: [
-      'Click "Download & Install App Now" above or the install icon in the Chrome / Edge address bar.',
-      'Pin directly to your Windows taskbar or Mac Dock for 1-click dispatch desk & field PDF access.',
-    ],
-  },
+const ROLE_PATHS: Record<AppRoleTarget, string> = {
+  homeowner: '/?view=homeowner#download-app',
+  tech: '/tech',
+  admin: '/admin',
 };
 
 export function AppDownloadSection({
@@ -86,8 +38,9 @@ export function AppDownloadSection({
 }: {
   variant?: 'platform' | 'homeowner';
 }) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const { brand } = useBrand();
+  const copy = getSiteCopy(lang).downloadApp;
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -132,7 +85,7 @@ export function AppDownloadSection({
     const onAppInstalled = () => {
       setInstalled(true);
       setDeferredPrompt(null);
-      setInstallNotice('Installed cleanly to your device home screen / desktop.');
+      setInstallNotice(copy.installedNotice);
     };
 
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
@@ -142,11 +95,22 @@ export function AppDownloadSection({
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onAppInstalled);
     };
-  }, []);
+  }, [copy.installedNotice]);
+
+  const roleTargets = useMemo(
+    () =>
+      (['homeowner', 'tech', 'admin'] as AppRoleTarget[]).map((id) => ({
+        id,
+        path: ROLE_PATHS[id],
+        label: copy.roles[id].label,
+        note: copy.roles[id].note,
+      })),
+    [copy.roles]
+  );
 
   const activeRole = useMemo(
-    () => ROLE_TARGETS.find((r) => r.id === selectedRole) ?? ROLE_TARGETS[0],
-    [selectedRole]
+    () => roleTargets.find((r) => r.id === selectedRole) ?? roleTargets[0],
+    [roleTargets, selectedRole]
   );
 
   const targetUrl = `${origin}${activeRole.path}`;
@@ -179,20 +143,16 @@ export function AppDownloadSection({
       const choice = await deferredPrompt.userChoice;
       if (choice.outcome === 'accepted') {
         setInstalled(true);
-        setInstallNotice('Installing app onto your device...');
+        setInstallNotice(copy.installingNotice);
         setDeferredPrompt(null);
         return;
       }
-      setInstallNotice('Install prompt dismissed — use the quick steps or phone QR code below anytime.');
+      setInstallNotice(copy.dismissedNotice);
     }
 
     setHighlightGuide(true);
     guideRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    setInstallNotice(
-      selectedOs === 'ios'
-        ? 'On iPhone/iPad: tap Safari Share -> "Add to Home Screen" below, or scan the QR code from any phone.'
-        : 'Follow the 2-step quick install guide highlighted below or scan the QR code straight from your phone camera.'
-    );
+    setInstallNotice(selectedOs === 'ios' ? copy.iosFocusNotice : copy.defaultFocusNotice);
     window.setTimeout(() => setHighlightGuide(false), 2400);
   };
 
@@ -202,7 +162,7 @@ export function AppDownloadSection({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setInstallNotice(`Direct install URL: ${targetUrl}`);
+      setInstallNotice(`${copy.directUrlPrefix} ${targetUrl}`);
     }
   };
 
@@ -218,10 +178,10 @@ export function AppDownloadSection({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1 font-mono text-xs font-bold text-sky-300">
               <Smartphone className="h-3.5 w-3.5" />
-              iOS, Android & Desktop App
+              {copy.badgeDevices}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900">
-              <WifiOff className="h-3.5 w-3.5" /> Offline Attic Ready
+              <WifiOff className="h-3.5 w-3.5" /> {copy.badgeOffline}
             </span>
           </div>
 
@@ -233,9 +193,7 @@ export function AppDownloadSection({
               {t.downloadAppTitle}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              {variant === 'platform'
-                ? 'Install the live HVAC Operating System on Android, iPhone, iPad, or desktop right here in one tap — and every contractor launch includes a branded Google Play Store (TWA / Capacitor) build package ready for publication.'
-                : t.downloadAppSubtitle}
+              {variant === 'platform' ? copy.platformSubtitle : t.downloadAppSubtitle}
             </p>
           </div>
 
@@ -249,11 +207,11 @@ export function AppDownloadSection({
             >
               {installed ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4" /> App Installed on This Device
+                  <CheckCircle2 className="h-4 w-4" /> {copy.installedBtn}
                 </>
               ) : (
                 <>
-                  <Download className="h-4 w-4" /> Download & Install App Now
+                  <Download className="h-4 w-4" /> {copy.installBtn}
                 </>
               )}
             </button>
@@ -264,7 +222,7 @@ export function AppDownloadSection({
               className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-4 py-3.5 text-xs font-bold text-slate-900 transition hover:bg-white"
             >
               <Copy className="h-4 w-4 text-glacial-600" />
-              {copied ? 'Install Link Copied' : 'Copy Direct App Link'}
+              {copied ? copy.copiedBtn : copy.copyBtn}
             </button>
           </div>
 
@@ -284,8 +242,8 @@ export function AppDownloadSection({
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Device install platforms">
-                {(Object.keys(OS_GUIDES) as OsPlatform[]).map((osKey) => {
+              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={copy.badgeDevices}>
+                {(Object.keys(copy.osTabs) as OsPlatform[]).map((osKey) => {
                   const active = selectedOs === osKey;
                   return (
                     <button
@@ -305,18 +263,18 @@ export function AppDownloadSection({
                       ) : (
                         <Smartphone className="h-3.5 w-3.5" />
                       )}
-                      {OS_GUIDES[osKey].label}
+                      {copy.osTabs[osKey].label}
                     </button>
                   );
                 })}
               </div>
               <span className="font-mono text-[11px] font-semibold text-glacial-600">
-                {OS_GUIDES[selectedOs].badge}
+                {copy.osTabs[selectedOs].badge}
               </span>
             </div>
 
             <ol className="mt-3 space-y-2 text-xs text-slate-700">
-              {OS_GUIDES[selectedOs].steps.map((step, index) => (
+              {copy.osTabs[selectedOs].steps.map((step, index) => (
                 <li key={step} className="flex items-start gap-2.5">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-glacial-500 font-mono text-[11px] font-bold text-white">
                     {index + 1}
@@ -332,19 +290,17 @@ export function AppDownloadSection({
             <div className="flex items-start gap-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-3.5 text-xs">
               <Play className="mt-0.5 h-4 w-4 shrink-0 text-dispatch-500" />
               <div>
-                <div className="font-bold text-slate-900">Google Play Store Ready</div>
-                <p className="mt-0.5 text-slate-600">
-                  Android TWA & Capacitor wrapper included for contractors publishing under their own Google Play listing.
-                </p>
+                <div className="font-bold text-slate-900">{copy.playStoreTitle}</div>
+                <p className="mt-0.5 text-slate-600">{copy.playStoreBody}</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-3.5 text-xs">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <div>
-                <div className="font-bold text-slate-900">Branded for {brand.companyName}</div>
-                <p className="mt-0.5 text-slate-600">
-                  Same install delivers Homeowner triage, Offline Field Tech logging, and Dispatch Desk permissions.
-                </p>
+                <div className="font-bold text-slate-900">
+                  {copy.brandedTitle} {brand.companyName}
+                </div>
+                <p className="mt-0.5 text-slate-600">{copy.brandedBodyText}</p>
               </div>
             </div>
           </div>
@@ -356,15 +312,15 @@ export function AppDownloadSection({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900">
                 <QrCode className="h-4 w-4 text-glacial-600" />
-                SCAN ON YOUR PHONE
+                {copy.qrTitle}
               </span>
               <span className="rounded-full bg-sky-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-900">
-                LIVE QR
+                {copy.qrBadge}
               </span>
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {ROLE_TARGETS.map((role) => (
+              {roleTargets.map((role) => (
                 <button
                   key={role.id}
                   type="button"
@@ -384,14 +340,14 @@ export function AppDownloadSection({
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
-                  alt={`QR code to open and install ${activeRole.label}`}
+                  alt={`QR: ${activeRole.label}`}
                   width={200}
                   height={200}
                   className="h-48 w-48 rounded-xl"
                 />
               ) : (
                 <div className="flex h-48 w-48 items-center justify-center rounded-xl bg-slate-100 font-mono text-xs text-slate-500">
-                  Generating QR...
+                  {copy.qrGenerating}
                 </div>
               )}
               <div className="mt-3 w-full truncate rounded-lg bg-slate-100 px-2.5 py-1.5 text-center font-mono text-[11px] text-slate-700">
