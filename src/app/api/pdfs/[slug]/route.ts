@@ -6,6 +6,7 @@ import {
   type PdfTemplateSlug,
 } from '@/lib/pdf/templates';
 import type { UtilityProvider } from '@/lib/finance/money';
+import type { UiLang } from '@/lib/i18n/dictionaries';
 
 export async function GET(
   request: Request,
@@ -22,6 +23,10 @@ export async function GET(
   const customCompany = searchParams.get('company')?.trim();
   const brand = customCompany ? { ...storedBrand, companyName: customCompany } : storedBrand;
 
+  const langParam = searchParams.get('lang');
+  const lang: UiLang = langParam === 'es' || langParam === 'pt' ? langParam : 'en';
+  const aiAutofill = searchParams.get('autofill') === '1';
+
   const tonnageParam = Number(searchParams.get('tonnage'));
   const seerParam = Number(searchParams.get('seer'));
   const utilityParam = searchParams.get('utility');
@@ -30,6 +35,8 @@ export async function GET(
 
   const { bytes, filename } = await generateFillablePdf(slug as PdfTemplateSlug, {
     brand,
+    lang,
+    aiAutofill,
     homeownerName: searchParams.get('homeowner') || undefined,
     propertyAddress: searchParams.get('address') || undefined,
     city: searchParams.get('city') || undefined,
@@ -55,6 +62,7 @@ export async function GET(
     headers: {
       'Content-Type': 'application/pdf',
       'Content-Disposition': `${disposition}; filename="${filename}"`,
+      'Content-Language': lang,
       'Cache-Control': 'no-store',
     },
   });

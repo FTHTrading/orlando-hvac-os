@@ -159,7 +159,8 @@ export function OperatorRoiCalculator({
               <PhoneCall className="h-4 w-4 text-dispatch-500" /> {copy.missedCallCardTitle}
             </div>
             <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
-              {formatCents(roi.monthlyMissedCallRecoveryCents)}/mo
+              {formatCents(roi.monthlyMissedCallRecoveryCents)}
+              {lang === 'en' ? '/mo' : '/mes'}
             </div>
             <p className="mt-1 text-xs text-slate-600">{copy.missedCallCardBody}</p>
           </div>
@@ -169,7 +170,8 @@ export function OperatorRoiCalculator({
               <TrendingUp className="h-4 w-4 text-glacial-500" /> {copy.replacementCardTitle}
             </div>
             <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
-              {formatCents(roi.monthlyReplacementLiftCents)}/mo
+              {formatCents(roi.monthlyReplacementLiftCents)}
+              {lang === 'en' ? '/mo' : '/mes'}
             </div>
             <p className="mt-1 text-xs text-slate-600">{copy.replacementCardBody}</p>
           </div>

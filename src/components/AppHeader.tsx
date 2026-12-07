@@ -38,7 +38,9 @@ export function AppHeader() {
               {brand.companyName || t.brandName}
             </div>
             <div className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              {brand.tagline || t.brandTagline}
+              {brand.tagline === '20+ Years of Greater Orlando Climate Mastery'
+                ? t.brandTagline
+                : brand.tagline || t.brandTagline}
             </div>
           </div>
         </Link>
