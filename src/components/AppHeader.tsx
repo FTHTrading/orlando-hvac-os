@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fan, FileDown, Moon, Nfc, Rocket, Shield, Sun, Wrench } from 'lucide-react';
+import { Fan, FileDown, Moon, Nfc, Rocket, Shield, Smartphone, Sun, Wrench } from 'lucide-react';
 import { useI18n } from './I18nProvider';
 import { useTheme } from './ThemeProvider';
 import { useBrand } from './BrandProvider';
@@ -66,6 +66,14 @@ export function AppHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href={pathname === '/' || pathname === '/platform' ? '#download-app' : '/platform#download-app'}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-glacial-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-glacial-600"
+          >
+            <Smartphone className="h-3.5 w-3.5" />
+            <span>{t.navDownloadApp}</span>
+          </Link>
+
           <div className="flex items-center rounded-xl border border-slate-200/80 bg-white/80 p-0.5">
             {langs.map((code) => (
               <button

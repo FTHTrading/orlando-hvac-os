@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Award, MapPin, PhoneCall, ShieldCheck } from 'lucide-react';
+import { Award, MapPin, PhoneCall, ShieldCheck, Smartphone } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
 import { useBrand } from '@/components/BrandProvider';
 import { EmergencyTriageCard } from '@/components/homeowner/EmergencyTriageCard';
@@ -12,6 +12,7 @@ import { ComfortClubSection } from '@/components/homeowner/ComfortClubSection';
 import { ServiceAreasGrid } from '@/components/homeowner/ServiceAreasGrid';
 import { VisualShowcaseGallery } from '@/components/homeowner/VisualShowcaseGallery';
 import { LiquidGlassHvacScene } from '@/components/three/LiquidGlassHvacScene';
+import { AppDownloadSection } from '@/components/AppDownloadSection';
 import { HvacRealWorldLifecycle } from '@/components/hvac/HvacRealWorldLifecycle';
 
 export default function HomePage() {
@@ -51,6 +52,13 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-white"
               >
                 {t.heroCtaQuote}
+              </a>
+              <a
+                href="#download-app"
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800"
+              >
+                <Smartphone className="h-4 w-4 text-sky-300" />
+                {t.heroCtaDownloadApp}
               </a>
             </div>
 
@@ -115,6 +123,8 @@ export default function HomePage() {
       />
 
       <LiquidGlassHvacScene />
+
+      <AppDownloadSection variant="homeowner" />
 
       <QuoteBuilder />
 
