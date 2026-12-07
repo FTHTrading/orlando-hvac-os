@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fan, Moon, Nfc, Shield, Sun, Wrench } from 'lucide-react';
+import { Fan, FileDown, Moon, Nfc, Shield, Sun, Wrench } from 'lucide-react';
 import { useI18n } from './I18nProvider';
 import { useTheme } from './ThemeProvider';
 import { useBrand } from './BrandProvider';
@@ -19,6 +19,7 @@ export function AppHeader() {
     { href: '/', label: t.navHomeowner, icon: Fan },
     { href: '/tech', label: t.navTech, icon: Wrench },
     { href: '/admin', label: t.navAdmin, icon: Shield },
+    { href: '/downloads', label: 'PDFs', icon: FileDown },
     { href: '/tap/unit/UNIT-CLIMATE-01', label: t.navNfcDemo, icon: Nfc },
   ];
 

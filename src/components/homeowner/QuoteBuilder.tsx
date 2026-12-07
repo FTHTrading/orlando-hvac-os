@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Calculator, Check, ShieldCheck, Zap } from 'lucide-react';
+import { Calculator, Check, FileDown, ShieldCheck, Zap } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
 
 interface QuoteDto {
@@ -86,6 +86,13 @@ export function QuoteBuilder() {
           </h2>
           <p className="mt-1 text-sm text-slate-600">{t.quoteSectionSubtitle}</p>
         </div>
+
+        <a
+          href={`/api/pdfs/proposal-quote?tonnage=${tonnageTenths}&seer=${currentSeer}&utility=${utilityProvider}&symptom=${symptomCode}&club=${comfortClubMember ? '1' : '0'}`}
+          className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-slate-800"
+        >
+          <FileDown className="h-4 w-4 text-sky-300" /> Download Fillable Proposal PDF
+        </a>
       </div>
 
       <div className="mt-6 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/75 p-4 sm:grid-cols-5">

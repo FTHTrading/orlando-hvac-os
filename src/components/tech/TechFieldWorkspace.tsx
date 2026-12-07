@@ -5,6 +5,7 @@ import {
   Bot,
   CheckCircle2,
   ClipboardCheck,
+  FileDown,
   MapPin,
   MessageSquare,
   RefreshCw,
@@ -250,6 +251,12 @@ export function TechFieldWorkspace() {
             >
               <RefreshCw className="h-4 w-4 text-glacial-500" /> Sync Queue ({offlineCount})
             </button>
+            <a
+              href={`/api/pdfs/diagnostic-epa?tech=${encodeURIComponent(techName)}&epa=${encodeURIComponent(epaCertNumber)}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+            >
+              <FileDown className="h-4 w-4 text-sky-300" /> Fillable EPA PDF
+            </a>
           </div>
         </div>
         {syncMessage && (
