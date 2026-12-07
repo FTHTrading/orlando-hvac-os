@@ -13,7 +13,9 @@
     "db:push": "drizzle-kit push",
     "db:seed:dev": "tsx scripts/seed-dev.ts",
     "pdf:generate": "tsx scripts/generate-pdfs.ts",
-    "cap:sync": "npx cap sync android"
+    "cap:sync": "npx cap sync android",
+    "brain:register": "node brain-bridge/register-node.mjs",
+    "brain:heartbeat": "tsx brain-bridge/heartbeat-runner.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
