@@ -1,6 +1,7 @@
-const CACHE_NAME = 'climatecraft-hvac-os-v2';
+const CACHE_NAME = 'climatecraft-hvac-os-v3';
 const APP_SHELL_URLS = [
   '/',
+  '/platform',
   '/tech',
   '/downloads',
   '/manifest.json',
@@ -9,6 +10,10 @@ const APP_SHELL_URLS = [
   '/images/photos/smart-thermostat-live.jpg',
   '/images/photos/ductwork-precision.jpg',
   '/images/photos/hvac-field-service.jpg',
+  '/images/photos/florida-storm-surge.jpg',
+  '/images/photos/copper-refrigerant-piping.jpg',
+  '/images/photos/refrigerant-gauge-check.jpg',
+  '/images/photos/inverter-heat-pump-closeup.jpg',
   '/images/hero-orlando-hvac.svg',
   '/images/air-handler-closet.svg',
   '/images/smart-thermostat.svg',

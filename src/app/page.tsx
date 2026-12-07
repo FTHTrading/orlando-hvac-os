@@ -11,6 +11,8 @@ import { LiveDispatchTracker } from '@/components/homeowner/LiveDispatchTracker'
 import { ComfortClubSection } from '@/components/homeowner/ComfortClubSection';
 import { ServiceAreasGrid } from '@/components/homeowner/ServiceAreasGrid';
 import { VisualShowcaseGallery } from '@/components/homeowner/VisualShowcaseGallery';
+import { LiquidGlassHvacScene } from '@/components/three/LiquidGlassHvacScene';
+import { HvacRealWorldLifecycle } from '@/components/hvac/HvacRealWorldLifecycle';
 
 export default function HomePage() {
   const { t } = useI18n();
@@ -112,7 +114,11 @@ export default function HomePage() {
         }}
       />
 
+      <LiquidGlassHvacScene />
+
       <QuoteBuilder />
+
+      <HvacRealWorldLifecycle />
 
       <VisualShowcaseGallery />
 
