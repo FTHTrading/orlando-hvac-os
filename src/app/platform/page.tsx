@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Award, CheckCircle2, PhoneCall, Rocket, ShieldCheck } from 'lucide-react';
+import { Award, CheckCircle2, PhoneCall, Rocket, ShieldCheck, Smartphone } from 'lucide-react';
 import {
   OperatorRoiCalculator,
   type CalculatorSharedState,
@@ -11,6 +11,7 @@ import { LiveSystemTourGrid } from '@/components/platform/LiveSystemTourGrid';
 import { OperatorPricingComparison } from '@/components/platform/OperatorPricingComparison';
 import { OperatorSignupForm } from '@/components/platform/OperatorSignupForm';
 import { LiquidGlassHvacScene } from '@/components/three/LiquidGlassHvacScene';
+import { AppDownloadSection } from '@/components/AppDownloadSection';
 import { HvacRealWorldLifecycle } from '@/components/hvac/HvacRealWorldLifecycle';
 
 export default function HvacUnykornPlatformPage() {
@@ -56,6 +57,12 @@ export default function HvacUnykornPlatformPage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-white"
               >
                 Test-Drive Live Portals
+              </a>
+              <a
+                href="#download-app"
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800"
+              >
+                <Smartphone className="h-4 w-4 text-sky-300" /> Download the App Here
               </a>
             </div>
 
@@ -117,6 +124,8 @@ export default function HvacUnykornPlatformPage() {
       </section>
 
       <LiquidGlassHvacScene />
+
+      <AppDownloadSection variant="platform" />
 
       <OperatorRoiCalculator
         state={calcState}

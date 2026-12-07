@@ -7,11 +7,15 @@ export interface Dictionary {
   navTech: string;
   navAdmin: string;
   navNfcDemo: string;
+  navDownloadApp: string;
   heroBadge: string;
   heroTitle: string;
   heroSubtitle: string;
   heroCtaEmergency: string;
   heroCtaQuote: string;
+  heroCtaDownloadApp: string;
+  downloadAppTitle: string;
+  downloadAppSubtitle: string;
   trustYears: string;
   trustCounties: string;
   trustLicense: string;
@@ -68,12 +72,17 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navTech: 'Field Tech',
     navAdmin: 'Dispatch Desk',
     navNfcDemo: 'NFC Passport',
+    navDownloadApp: 'Get App',
     heroBadge: 'Orange, Osceola & Seminole Counties | 24/7 Emergency Dispatch',
     heroTitle: 'Cool-Air Sanctuary Engineered for Central Florida Heat.',
     heroSubtitle:
       '60-second emergency triage, repair-first Good/Better/Best pricing with 30% federal tax credits, and live technician dispatch across St. Cloud, Lake Nona, Kissimmee, Winter Park, Dr. Phillips, and Sanford.',
     heroCtaEmergency: 'Start 60-Second No-Cool Triage',
     heroCtaQuote: 'Build Upfront Repair / System Quote',
+    heroCtaDownloadApp: 'Download the App Here',
+    downloadAppTitle: 'Download the App Here',
+    downloadAppSubtitle:
+      'Install directly on Android, iPhone, iPad, or desktop in one tap — with offline attic field-tech mode, live dispatch tracking, and instant emergency intake.',
     trustYears: '20+ Years Central FL Craft',
     trustCounties: 'Orange / Osceola / Seminole',
     trustLicense: 'FL Licensed CAC1821904 & EPA 608',
@@ -130,12 +139,17 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navTech: 'Tecnico',
     navAdmin: 'Despacho',
     navNfcDemo: 'Pasaporte NFC',
+    navDownloadApp: 'Descargar App',
     heroBadge: 'Condados de Orange, Osceola y Seminole | Emergencias 24/7',
     heroTitle: 'Aire Fresco Confiable Disenado para el Calor de Florida Central.',
     heroSubtitle:
       'Triaje de emergencia en 60 segundos, precios transparentes Bueno/Mejor/Optimo con hasta 30% de credito fiscal federal y despacho en vivo en Lake Nona, St. Cloud, Kissimmee, Winter Park, Dr. Phillips y Sanford.',
     heroCtaEmergency: 'Iniciar Triaje de Emergencia (60s)',
     heroCtaQuote: 'Calcular Cotizacion Transparente',
+    heroCtaDownloadApp: 'Descarga la App Aqui',
+    downloadAppTitle: 'Descarga la App Aqui',
+    downloadAppSubtitle:
+      'Instalala directamente en Android, iPhone, iPad o escritorio con un toque: modo tecnico sin senal en aticos, rastreo en vivo y despacho 24/7.',
     trustYears: '20+ Anos en Florida Central',
     trustCounties: 'Orange / Osceola / Seminole',
     trustLicense: 'Licencia FL CAC1821904 y EPA 608',
@@ -191,12 +205,17 @@ export const DICTIONARIES: Record<UiLang, Dictionary> = {
     navTech: 'Tecnico',
     navAdmin: 'Central',
     navNfcDemo: 'Passaporte NFC',
+    navDownloadApp: 'Baixar App',
     heroBadge: 'Condados de Orange, Osceola e Seminole | Plantao 24/7',
     heroTitle: 'Conforto Termico Projetado para o Calor da Florida Central.',
     heroSubtitle:
       'Triagem de emergencia em 60 segundos, orcamento transparente Bom/Melhor/Ideal com 30% de credito fiscal federal e despacho ao vivo em Lake Nona, St. Cloud, Kissimmee, Winter Park, Dr. Phillips e Sanford.',
     heroCtaEmergency: 'Iniciar Triagem de Emergencia (60s)',
     heroCtaQuote: 'Calcular Orcamento Transparente',
+    heroCtaDownloadApp: 'Baixe o App Aqui',
+    downloadAppTitle: 'Baixe o App Aqui',
+    downloadAppSubtitle:
+      'Instale direto no Android, iPhone, iPad ou computador com um toque — modo offline para tecnicos em sotao, rastreamento ao vivo e plantao 24/7.',
     trustYears: '20+ Anos na Florida Central',
     trustCounties: 'Orange / Osceola / Seminole',
     trustLicense: 'Licenca FL CAC1821904 e EPA 608',

@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   description:
     '20+ years of trusted Central Florida AC repair, heat pump installation, and 24/7 emergency dispatch serving St. Cloud, Lake Nona, Kissimmee, Winter Park, Dr. Phillips, Sanford, and Greater Orlando.',
   manifest: '/manifest.json',
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: '/icons/icon-192.png',
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'ClimateCraft HVAC',
+    statusBarStyle: 'default',
+  },
 };
 
 export const viewport: Viewport = {

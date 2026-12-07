@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Download, Eye, FileCheck2, FileText, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { Download, Eye, FileCheck2, FileText, Smartphone, Sparkles } from 'lucide-react';
 import { useBrand } from '@/components/BrandProvider';
 
 interface CatalogCard {
@@ -102,6 +103,13 @@ export function DownloadsHub() {
               Every document below includes live interactive text fields, dropdowns, checkboxes, and signature lines editable in Adobe Acrobat, Chrome, Edge, Apple Preview, and mobile PDF viewers — automatically branded for <strong>{brand.companyName}</strong> ({brand.licenseNumber}).
             </p>
           </div>
+          <Link
+            href="/platform#download-app"
+            className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
+          >
+            <Smartphone className="h-4 w-4 text-sky-300" />
+            Download the Mobile & Desktop App Here
+          </Link>
         </div>
 
         {/* Live Pre-Fill Customizer */}
