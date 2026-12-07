@@ -6,6 +6,7 @@ import {
   Building2,
   CheckCircle2,
   CloudSun,
+  FileDown,
   FlaskConical,
   KeyRound,
   Megaphone,
@@ -279,6 +280,12 @@ export function AdminCommandDesk() {
             >
               <RotateCcw className="h-3.5 w-3.5" /> Clean Reset
             </button>
+            <a
+              href="/api/pdfs/operator-playbook"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 font-sans text-xs font-bold text-white hover:bg-slate-800"
+            >
+              <FileDown className="h-3.5 w-3.5 text-sky-300" /> Playbook PDF
+            </a>
           </div>
         </div>
 

@@ -10,6 +10,7 @@ import { QuoteBuilder } from '@/components/homeowner/QuoteBuilder';
 import { LiveDispatchTracker } from '@/components/homeowner/LiveDispatchTracker';
 import { ComfortClubSection } from '@/components/homeowner/ComfortClubSection';
 import { ServiceAreasGrid } from '@/components/homeowner/ServiceAreasGrid';
+import { VisualShowcaseGallery } from '@/components/homeowner/VisualShowcaseGallery';
 
 export default function HomePage() {
   const { t } = useI18n();
@@ -68,32 +69,35 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-4 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/80 bg-white/70 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-slate-900 shadow-sm">
               <img
-                src="/images/hero-orlando-hvac.svg"
-                alt="Central Florida high-efficiency heat pump condenser on hurricane pad"
-                className="h-auto w-full object-cover"
+                src="/images/photos/hero-lake-nona-home.jpg"
+                alt="Central Florida Lake Nona residence cooled by high-efficiency HVAC"
+                className="h-64 w-full object-cover sm:h-72"
               />
+              <div className="absolute bottom-3 left-3 rounded-xl bg-slate-950/75 px-3 py-1.5 font-mono text-[11px] font-bold text-white backdrop-blur-md">
+                LAKE NONA / GREATER ORLANDO SERVICE TERRITORY
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
-              <div className="overflow-hidden rounded-xl border border-white/80 bg-white/70">
+              <div className="overflow-hidden rounded-xl border border-white/80 bg-slate-900">
                 <img
-                  src="/images/air-handler-closet.svg"
-                  alt="Spotless Orlando residential air handler closet"
+                  src="/images/photos/carrier-heat-pump.jpg"
+                  alt="Carrier variable-speed outdoor heat pump condenser on raised pad"
                   className="h-24 w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-xl border border-white/80 bg-white/70">
+              <div className="overflow-hidden rounded-xl border border-white/80 bg-slate-900">
                 <img
-                  src="/images/smart-thermostat.svg"
-                  alt="Minimalist smart thermostat set to 72 degrees"
+                  src="/images/photos/smart-thermostat-live.jpg"
+                  alt="Smart thermostat precision cooling display"
                   className="h-24 w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-xl border border-white/80 bg-white/70">
+              <div className="overflow-hidden rounded-xl border border-white/80 bg-slate-900">
                 <img
-                  src="/images/technician-diagnostics.svg"
-                  alt="Digital manifold gauges and technician diagnostic tablet"
+                  src="/images/photos/hvac-field-service.jpg"
+                  alt="Master HVAC technician inspecting condenser coil and copper lines"
                   className="h-24 w-full object-cover"
                 />
               </div>
@@ -109,6 +113,8 @@ export default function HomePage() {
       />
 
       <QuoteBuilder />
+
+      <VisualShowcaseGallery />
 
       <LiveDispatchTracker latestTrackingCode={latestTrackingCode} />
 
