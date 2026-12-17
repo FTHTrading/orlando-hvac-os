@@ -8,6 +8,7 @@ import { TopWeatherPromoBanner } from '@/components/TopWeatherPromoBanner';
 import { AppHeader } from '@/components/AppHeader';
 import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
 import { LiquidAmbientBackdrop } from '@/components/ui/LiquidAmbientBackdrop';
+import { VoiceConciergeDock } from '@/components/voice/VoiceConciergeDock';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -55,6 +56,7 @@ export default function RootLayout({
               <TopWeatherPromoBanner />
               <AppHeader />
               {children}
+              <VoiceConciergeDock />
             </I18nProvider>
           </BrandProvider>
         </ThemeProvider>
