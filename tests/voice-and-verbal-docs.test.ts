@@ -21,7 +21,7 @@ describe('trilingual voice walkthrough, verbal doc parser, and neural TTS', () =
     expect(en.phone).toBe('(407) 555-0148');
     expect(en.email).toBe('maria@example.com');
     expect(en.detectedLang).toBe('es');
-    expect(en.summary).toContain('Espanol');
+    expect(en.summary).toContain('Español');
 
     const pt = parseVerbalDocumentCommand(
       'Preencher proposta para Carlos Souza em 1420 Lakeshore Blvd Kissimmee 3.5 toneladas 14 SEER KUA 407-555-0192 em portugues',
@@ -33,7 +33,7 @@ describe('trilingual voice walkthrough, verbal doc parser, and neural TTS', () =
     expect(pt.seer).toBe('14');
     expect(pt.utility).toBe('KUA');
     expect(pt.detectedLang).toBe('pt');
-    expect(pt.summary).toContain('Portugues');
+    expect(pt.summary).toContain('Português');
   });
 
   it('provides 6 distinct localized walkthrough stops and concierge answers across EN, ES, PT', () => {

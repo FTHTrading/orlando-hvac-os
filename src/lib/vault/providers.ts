@@ -1,6 +1,7 @@
 export type VaultProviderKey =
   | 'telnyx'
   | 'payments_financing'
+  | 'accounting_quickbooks'
   | 'google_ecosystem'
   | 'social_comms'
   | 'weather_ai';
@@ -34,13 +35,41 @@ export const VAULT_PROVIDER_DEFINITIONS: VaultProviderDefinition[] = [
   },
   {
     providerKey: 'payments_financing',
-    title: 'Payments & Consumer Financing',
-    description: 'Stripe invoice checkout and monthly homeowner financing provider credentials.',
+    title: 'Payments & Financing (Stripe, GoodLeap, Synchrony, GreenSky)',
+    description:
+      'Stripe direct checkout plus 1-click consumer replacement financing via GoodLeap, Synchrony HOME, and GreenSky.',
     fields: [
       { key: 'stripeSecretKey', label: 'Stripe Secret Key', secret: true, placeholder: 'sk_live_...' },
       { key: 'stripePublishableKey', label: 'Stripe Publishable Key', secret: false, placeholder: 'pk_live_...' },
-      { key: 'financingProviderName', label: 'Financing Partner (e.g., Wisetack / Synchrony)', secret: false, placeholder: 'Wisetack' },
+      {
+        key: 'financingProviderName',
+        label: 'Primary Financing Partner (GoodLeap / Synchrony / GreenSky)',
+        secret: false,
+        placeholder: 'GoodLeap',
+      },
       { key: 'financingApiKey', label: 'Financing API Key', secret: true, placeholder: 'fin_live_...' },
+      { key: 'goodleapMerchantId', label: 'GoodLeap Merchant / Dealer ID', secret: false, placeholder: 'GL-...' },
+      { key: 'synchronyMerchantNumber', label: 'Synchrony HOME Merchant Number', secret: false, placeholder: '5348...' },
+      { key: 'greenskyMerchantId', label: 'GreenSky Merchant ID', secret: false, placeholder: '810...' },
+    ],
+  },
+  {
+    providerKey: 'accounting_quickbooks',
+    title: 'QuickBooks Online (Two-Way Accounting Sync)',
+    description:
+      'Two-way Intuit QuickBooks Online sync for invoices, customer records, payments, tax items, and job costing.',
+    fields: [
+      { key: 'realmId', label: 'QuickBooks Online Realm ID (Company ID)', secret: false, placeholder: '913035...' },
+      { key: 'clientId', label: 'Intuit OAuth Client ID', secret: false, placeholder: 'AB...' },
+      { key: 'clientSecret', label: 'Intuit OAuth Client Secret', secret: true, placeholder: 'Client secret' },
+      { key: 'refreshToken', label: 'OAuth 2.0 Refresh Token', secret: true, placeholder: 'AB11...' },
+      {
+        key: 'syncScope',
+        label: 'Two-Way Sync Objects',
+        secret: false,
+        placeholder: 'invoices,payments,customers,job_costing',
+      },
+      { key: 'environment', label: 'Intuit Environment', secret: false, placeholder: 'production' },
     ],
   },
   {
@@ -137,6 +166,55 @@ export async function testProviderConnection(
         };
       }
       return { ok: true, status: 'ok', message: 'Stripe payment gateway verified.', checkedAt };
+    }
+
+    if (providerKey === 'accounting_quickbooks') {
+      const realmId = values.realmId?.trim();
+      const clientId = values.clientId?.trim();
+      const clientSecret = values.clientSecret?.trim();
+      const refreshToken = values.refreshToken?.trim();
+      if (!realmId || !clientId || !refreshToken) {
+        return {
+          ok: false,
+          status: 'error',
+          message: 'QuickBooks Online Realm ID, Client ID, and Refresh Token are required to verify two-way sync.',
+          checkedAt,
+        };
+      }
+      const basicAuth = clientSecret
+        ? `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`
+        : undefined;
+      const bodyParams = new URLSearchParams({
+        grant_type: 'refresh_token',
+        refresh_token: refreshToken,
+      });
+      if (!basicAuth) {
+        bodyParams.set('client_id', clientId);
+      }
+      const res = await fetch('https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+          ...(basicAuth ? { Authorization: basicAuth } : {}),
+        },
+        body: bodyParams.toString(),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          status: 'error',
+          message: `Intuit QuickBooks OAuth returned HTTP ${res.status}. Verify Realm ID, Client credentials, and Refresh Token.`,
+          checkedAt,
+        };
+      }
+      return {
+        ok: true,
+        status: 'ok',
+        message: `QuickBooks Online two-way sync verified for Realm ${realmId}.`,
+        checkedAt,
+      };
     }
 
     if (providerKey === 'weather_ai') {

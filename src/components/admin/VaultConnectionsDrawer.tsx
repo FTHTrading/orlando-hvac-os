@@ -11,7 +11,13 @@ interface FieldDef {
 }
 
 interface ProviderDef {
-  providerKey: 'telnyx' | 'payments_financing' | 'google_ecosystem' | 'social_comms' | 'weather_ai';
+  providerKey:
+    | 'telnyx'
+    | 'payments_financing'
+    | 'accounting_quickbooks'
+    | 'google_ecosystem'
+    | 'social_comms'
+    | 'weather_ai';
   title: string;
   description: string;
   fields: FieldDef[];
@@ -111,7 +117,7 @@ export function VaultConnectionsDrawer() {
             Connections & Keys Settings Vault
           </h2>
           <p className="text-xs text-slate-600">
-            Paste live Telnyx, Stripe/Financing, Google, Meta/SMTP, and Weather/AI credentials without editing code.
+            Paste live Telnyx, Stripe, GoodLeap / Synchrony / GreenSky, QuickBooks Online, Google, Meta/SMTP, and Weather/AI credentials without editing code.
           </p>
         </div>
 

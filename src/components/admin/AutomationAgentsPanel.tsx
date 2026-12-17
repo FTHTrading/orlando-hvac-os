@@ -97,18 +97,18 @@ const COPY: Record<
     running: 'Running Agent...',
   },
   es: {
-    badge: 'Centro Autonomo de Redes Sociales, Correo y Documentos IA',
+    badge: 'Centro Autónomo de Redes Sociales, Correo y Documentos IA',
     title: 'Todas las Redes y Correos Automatizados por Agentes IA',
     subtitle:
-      'Conecta Telnyx, Meta (Instagram/Facebook), Google Business, YouTube, TikTok, LinkedIn y SMTP/Resend en tu Boveda una vez — los agentes IA ejecutan campanas, responden correos y prellenan documentos hacia tu Cola de Aprobacion.',
-    connectVaultBtn: 'Conectar en Boveda',
-    connectedBadge: 'BOVEDA CONECTADA',
-    readyDraftBadge: 'LISTO EN BORRADOR (CONECTA EN BOVEDA)',
-    campaignTopicLabel: 'Tema de Campana / Trabajo Completado',
+      'Conecta Telnyx, Meta (Instagram/Facebook), Google Business, YouTube, TikTok, LinkedIn y SMTP/Resend en tu Bóveda una vez — los agentes IA ejecutan campañas, responden correos y prellenan documentos hacia tu Cola de Aprobación.',
+    connectVaultBtn: 'Conectar en Bóveda',
+    connectedBadge: 'BÓVEDA CONECTADA',
+    readyDraftBadge: 'LISTO EN BORRADOR (CONECTA EN BÓVEDA)',
+    campaignTopicLabel: 'Tema de Campaña / Trabajo Completado',
     cityLabel: 'Ciudad Objetivo en Florida Central',
     emailTargetLabel: 'Correo del Propietario',
     homeownerLabel: 'Nombre del Propietario / Contacto',
-    runSocialAllBtn: 'Generar Campana en 6 Redes',
+    runSocialAllBtn: 'Generar Campaña en 6 Redes',
     runEmailSeqBtn: 'Preparar Secuencia de Correos',
     runInboxTriageBtn: 'Redactar Respuesta IA de Correo',
     runDocAutoFillBtn: 'Preparar Paquete PDF Prellenado',
@@ -116,9 +116,9 @@ const COPY: Record<
     socialCardTitle: 'Agente Social Omnicanal (6 Plataformas)',
     socialCardDesc:
       'Crea publicaciones con tu marca para Instagram, Facebook, Google Business, YouTube Shorts, TikTok y LinkedIn en un clic.',
-    emailCardTitle: 'Correos Automaticos de Cotizacion y Club',
+    emailCardTitle: 'Correos Automáticos de Cotización y Club',
     emailCardDesc:
-      'Genera secuencia en 2 pasos con credito fiscal 30% y afinacion de $69 en EN / ES / PT.',
+      'Genera secuencia en 2 pasos con crédito fiscal 30% y afinación de $69 en EN / ES / PT.',
     inboxCardTitle: 'Agente de Respuesta a Correos Entrantes',
     inboxCardDesc:
       'Analiza consultas de clientes y redacta respuestas listas con horarios disponibles para aprobar en 1 clic.',
@@ -128,34 +128,34 @@ const COPY: Record<
     running: 'Ejecutando Agente...',
   },
   pt: {
-    badge: 'Central Autonoma de Redes Sociais, E-mail e Documentos IA',
+    badge: 'Central Autônoma de Redes Sociais, E-mail e Documentos IA',
     title: 'Todas as Redes Sociais e E-mails Automatizados por Agentes IA',
     subtitle:
-      'Conecte Telnyx, Meta (Instagram/Facebook), Google Business, YouTube, TikTok, LinkedIn e SMTP/Resend no seu Cofre uma vez — os agentes geram campanhas, respondem e-mails e preenchem documentos direto na sua Fila de Aprovacao.',
+      'Conecte Telnyx, Meta (Instagram/Facebook), Google Business, YouTube, TikTok, LinkedIn e SMTP/Resend no seu Cofre uma vez — os agentes geram campanhas, respondem e-mails e preenchem documentos direto na sua Fila de Aprovação.',
     connectVaultBtn: 'Conectar no Cofre',
     connectedBadge: 'COFRE CONECTADO',
     readyDraftBadge: 'RASCUNHO PRONTO (CONECTE NO COFRE)',
-    campaignTopicLabel: 'Tema da Campanha / Servico Concluido',
-    cityLabel: 'Cidade na Florida Central',
+    campaignTopicLabel: 'Tema da Campanha / Serviço Concluído',
+    cityLabel: 'Cidade na Flórida Central',
     emailTargetLabel: 'E-mail do Cliente',
     homeownerLabel: 'Nome do Cliente / Contato',
     runSocialAllBtn: 'Gerar Campanha em 6 Redes',
-    runEmailSeqBtn: 'Preparar Sequencia de E-mails',
+    runEmailSeqBtn: 'Preparar Sequência de E-mails',
     runInboxTriageBtn: 'Redigir Resposta IA de E-mail',
     runDocAutoFillBtn: 'Preparar Pacote PDF Preenchido',
     openDownloadsLink: 'Abrir Central PDF com IA',
     socialCardTitle: 'Agente Social em 6 Plataformas',
     socialCardDesc:
-      'Cria publicacoes com sua marca para Instagram, Facebook, Google Business, YouTube Shorts, TikTok e LinkedIn em um clique.',
-    emailCardTitle: 'E-mails Automaticos de Proposta e Clube',
+      'Cria publicações com sua marca para Instagram, Facebook, Google Business, YouTube Shorts, TikTok e LinkedIn em um clique.',
+    emailCardTitle: 'E-mails Automáticos de Proposta e Clube',
     emailCardDesc:
-      'Monta sequencia de 2 etapas com credito fiscal 30% e revisao de $69 em EN / ES / PT.',
+      'Monta sequência de 2 etapas com crédito fiscal 30% e revisão de $69 em EN / ES / PT.',
     inboxCardTitle: 'Agente de Triagem de Caixa de Entrada',
     inboxCardDesc:
-      'Prepara respostas rapidas com disponibilidade de tecnicos pronta para aprovacao em 1 clique.',
+      'Prepara respostas rápidas com disponibilidade de técnicos pronta para aprovação em 1 clique.',
     docCardTitle: 'Pacote de Documentos Preenchido por IA',
     docCardDesc:
-      'Gera Proposta, Relatorio EPA 2026 e Passaporte preenchidos no idioma e marca ativos.',
+      'Gera Proposta, Relatório EPA 2026 e Passaporte preenchidos no idioma e marca ativos.',
     running: 'Executando Agente...',
   },
 };
@@ -221,9 +221,9 @@ export function AutomationAgentsPanel({
         if (voiceEnabled) {
           const spoken =
             lang === 'es'
-              ? `${label} completado. ${data.stagedCount} borradores listos en la cola de aprobacion.`
+              ? `${label} completado. ${data.stagedCount} borradores listos en la cola de aprobación.`
               : lang === 'pt'
-                ? `${label} concluido. ${data.stagedCount} rascunhos prontos na fila de aprovacao.`
+                ? `${label} concluído. ${data.stagedCount} rascunhos prontos na fila de aprovação.`
                 : `${label} complete. ${data.stagedCount} drafts staged in your owner approval queue.`;
           void speakWithAvaVoice(spoken, lang);
         }

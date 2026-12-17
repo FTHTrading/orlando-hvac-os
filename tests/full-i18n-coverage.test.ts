@@ -64,4 +64,42 @@ describe('full-site trilingual (EN / ES / PT) coverage', () => {
       expect(ptStages[i].ctaLabel).not.toBe(enStages[i].ctaLabel);
     }
   });
+
+  it('uses authentic UTF-8 Portuguese and Spanish diacritics without stripped ASCII typos', () => {
+    const ptText = JSON.stringify({ dict: DICTIONARIES.pt, site: getSiteCopy('pt') });
+    const esText = JSON.stringify({ dict: DICTIONARIES.es, site: getSiteCopy('es') });
+
+    for (const ch of ['ç', 'ã', 'õ', 'é', 'á', 'ó']) {
+      expect(ptText).toContain(ch);
+    }
+    for (const ch of ['ñ', 'á', 'é', 'í', 'ó', 'ú']) {
+      expect(esText).toContain(ch);
+    }
+
+    const strippedPtTypos = [
+      /\bLigacoes\b/i,
+      /\bOrcamento\b/i,
+      /\bTecnico\b/i,
+      /\bSotao\b/i,
+      /\bEmergencia\b/i,
+      /\bOperacoes\b/i,
+      /\bOpcoes\b/i,
+      /\bLicenca\b/i,
+    ];
+    const strippedEsTypos = [
+      /\bDisenado\b/i,
+      /\bOptimo\b/i,
+      /\bTelefono\b/i,
+      /\bDireccion\b/i,
+      /\bMecanico\b/i,
+      /\bTecnico\b/i,
+    ];
+
+    for (const pattern of strippedPtTypos) {
+      expect(ptText).not.toMatch(pattern);
+    }
+    for (const pattern of strippedEsTypos) {
+      expect(esText).not.toMatch(pattern);
+    }
+  });
 });

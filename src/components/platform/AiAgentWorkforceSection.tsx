@@ -124,25 +124,25 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
     ],
   },
   es: {
-    sectionBadge: '6 Agentes IA Autonomos | Voz Neural Unificada Ava (EN / ES / PT)',
+    sectionBadge: '6 Agentes IA Autónomos | Voz Neural Unificada Ava (EN / ES / PT)',
     sectionTitle: 'Tu Fuerza Laboral IA HVAC 24/7 — Lista Desde el Primer Minuto',
     sectionSubtitle:
-      'Cada agente habla y opera en Espanol, Portugues e Ingles con la misma voz ejecutiva en telefono, redes sociales, correos automaticos, tabletas de campo y llenado verbal de PDFs.',
+      'Cada agente habla y opera en Español, Portugués e Inglés con la misma voz ejecutiva en teléfono, redes sociales, correos automáticos, tabletas de campo y llenado verbal de PDFs.',
     listenAllBtn: 'Escuchar Resumen Completo IA',
     stopVoiceBtn: 'Detener Voz',
     listenCardBtn: 'Escuchar Agente',
     speakingCardBtn: 'Hablando...',
     allBriefScript:
-      'Tu equipo de agentes IA incluye seis especialistas trabajando en Espanol, Portugues e Ingles: atencion Telnyx 24 horas por voz y texto, publicacion en seis redes sociales, secuencias y respuestas automaticas de correo, llenado por voz de cinco PDFs ejecutivos, diagnostico tecnico sin senal y alertas climaticas NOAA para Orlando.',
+      'Tu equipo de agentes IA incluye seis especialistas trabajando en Español, Portugués e Inglés: atención Telnyx 24 horas por voz y texto, publicación en seis redes sociales, secuencias y respuestas automáticas de correo, llenado por voz de cinco PDFs ejecutivos, diagnóstico técnico sin señal y alertas climáticas NOAA para Orlando.',
     agents: [
       {
         id: 'telnyx-voice-sms',
-        badge: 'TELEFONIA IA 24/7',
+        badge: 'TELEFONÍA IA 24/7',
         name: 'Agente Telnyx Voz y SMS Llamada Perdida',
         summary:
-          'Atiende llamadas nocturnas en EN / ES / PT, clasifica emergencias sin frio, envia SMS al instante y agenda turnos de despacho.',
+          'Atiende llamadas nocturnas en EN / ES / PT, clasifica emergencias sin frío, envía SMS al instante y agenda turnos de despacho.',
         voiceScript:
-          'El agente Telnyx 24 horas responde cada llamada perdida en segundos en Espanol, Portugues o Ingles, prioriza emergencias por calor y crea la orden en tu tablero.',
+          'El agente Telnyx 24 horas responde cada llamada perdida en segundos en Español, Portugués o Inglés, prioriza emergencias por calor y crea la orden en tu tablero.',
         href: '/admin',
         cta: 'Probar Simulador Telnyx',
       },
@@ -153,9 +153,9 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
         summary:
           'Publica instalaciones reales, guiones cortos y ofertas de $69 en Instagram, Facebook, Google Business, YouTube Shorts, TikTok y LinkedIn.',
         voiceScript:
-          'El agente de redes sociales redacta publicaciones y guiones cortos para seis plataformas con tu marca, pasando siempre por la cola de aprobacion del dueno.',
+          'El agente de redes sociales redacta publicaciones y guiones cortos para seis plataformas con tu marca, pasando siempre por la cola de aprobación del dueño.',
         href: '/admin',
-        cta: 'Ejecutar Campana Social',
+        cta: 'Ejecutar Campaña Social',
       },
       {
         id: 'email-automation',
@@ -164,7 +164,7 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
         summary:
           'Automatiza seguimientos a 48 horas, renovaciones Comfort Club y respuestas prioritarias conectadas a tu SMTP o Resend.',
         voiceScript:
-          'Al conectar tu correo en la Boveda, el agente de correo redacta seguimientos trilingues de cotizaciones y respuestas urgentes listas para aprobar.',
+          'Al conectar tu correo en la Bóveda, el agente de correo redacta seguimientos trilingües de cotizaciones y respuestas urgentes listas para aprobar.',
         href: '/admin',
         cta: 'Abrir Centro Correo IA',
       },
@@ -173,7 +173,7 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
         badge: 'DOCUMENTOS POR VOZ IA',
         name: 'Agente PDF Rellenable por Voz',
         summary:
-          'Dicta nombre del propietario, direccion, toneladas y compania electrica para llenar automaticamente los 5 PDFs AcroForm en ES, PT o EN.',
+          'Dicta nombre del propietario, dirección, toneladas y compañía eléctrica para llenar automáticamente los 5 PDFs AcroForm en ES, PT o EN.',
         voiceScript:
           'Dentro del centro de descargas solo di una frase en voz alta y la inteligencia artificial llena los cinco documentos PDF editables en tu idioma y con tu marca.',
         href: '/downloads',
@@ -181,48 +181,48 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
       },
       {
         id: 'field-fault-ai',
-        badge: 'ASISTENTE TECNICO IA',
+        badge: 'ASISTENTE TÉCNICO IA',
         name: 'Asistente de Fallas OEM y EPA 2026 A2L',
         summary:
-          'Diagnostico instantaneo de codigos, sensores R-454B / R-32 y lectura por voz manos libres para tecnicos en aticos.',
+          'Diagnóstico instantáneo de códigos, sensores R-454B / R-32 y lectura por voz manos libres para técnicos en áticos.',
         voiceScript:
-          'Los tecnicos ingresan el modelo o codigo de error en la tableta para obtener pasos de reparacion y escuchar las instrucciones por voz sin soltar sus herramientas.',
+          'Los técnicos ingresan el modelo o código de error en la tableta para obtener pasos de reparación y escuchar las instrucciones por voz sin soltar sus herramientas.',
         href: '/tech',
-        cta: 'Abrir Asistente Tecnico',
+        cta: 'Abrir Asistente Técnico',
       },
       {
         id: 'weather-maintenance',
-        badge: 'CLIMA Y RETENCION IA',
+        badge: 'CLIMA Y RETENCIÓN IA',
         name: 'Agente Ola de Calor NOAA y Comfort Club',
         summary:
           'Monitorea clima NOAA en Orlando para activar alertas de emergencia 90F+, supresores de tormenta y renovaciones semestrales.',
         voiceScript:
-          'El agente climatico vigila el radar NOAA de Orlando para ajustar promociones de calor extremo y programar mantenimientos Comfort Club cada seis meses.',
+          'El agente climático vigila el radar NOAA de Orlando para ajustar promociones de calor extremo y programar mantenimientos Comfort Club cada seis meses.',
         href: '/admin',
-        cta: 'Ver Alertas Climaticas',
+        cta: 'Ver Alertas Climáticas',
       },
     ],
   },
   pt: {
-    sectionBadge: '6 Agentes IA Autonomos | Voz Neural Unificada Ava (EN / ES / PT)',
+    sectionBadge: '6 Agentes IA Autônomos | Voz Neural Unificada Ava (EN / ES / PT)',
     sectionTitle: 'Sua Equipe de Agentes IA HVAC 24/7 — Pronta para Operar',
     sectionSubtitle:
-      'Cada agente fala e atua em Portugues, Espanhol e Ingles com a mesma voz executiva no telefone, redes sociais, e-mails automaticos, tablets de campo e preenchimento verbal de PDFs.',
+      'Cada agente fala e atua em Português, Espanhol e Inglês com a mesma voz executiva no telefone, redes sociais, e-mails automáticos, tablets de campo e preenchimento verbal de PDFs.',
     listenAllBtn: 'Ouvir Resumo Completo IA',
     stopVoiceBtn: 'Parar Voz',
     listenCardBtn: 'Ouvir Agente',
     speakingCardBtn: 'Falando...',
     allBriefScript:
-      'Sua equipe de agentes IA conta com seis especialistas em Portugues, Espanhol e Ingles: atendimento Telnyx 24 horas por voz e SMS, publicacao em seis redes sociais, sequencias e triagem automatica de e-mails, preenchimento por voz de cinco PDFs executivos, diagnostico tecnico offline e alertas climaticos NOAA.',
+      'Sua equipe de agentes IA conta com seis especialistas em Português, Espanhol e Inglês: atendimento Telnyx 24 horas por voz e SMS, publicação em seis redes sociais, sequências e triagem automática de e-mails, preenchimento por voz de cinco PDFs executivos, diagnóstico técnico offline e alertas climáticos NOAA.',
     agents: [
       {
         id: 'telnyx-voice-sms',
         badge: 'TELEFONIA IA 24/7',
         name: 'Agente Telnyx Voz e SMS Chamada Perdida',
         summary:
-          'Atende ligacoes noturnas em EN / ES / PT, prioriza emergencias sem ar frio, envia SMS na hora e agenda horarios de despacho.',
+          'Atende ligações noturnas em EN / ES / PT, prioriza emergências sem ar frio, envia SMS na hora e agenda horários de despacho.',
         voiceScript:
-          'O agente Telnyx 24 horas responde chamadas perdidas em segundos em Portugues, Espanhol ou Ingles, prioriza emergencias de calor e registra o chamado.',
+          'O agente Telnyx 24 horas responde chamadas perdidas em segundos em Português, Espanhol ou Inglês, prioriza emergências de calor e registra o chamado.',
         href: '/admin',
         cta: 'Testar Simulador Telnyx',
       },
@@ -231,55 +231,55 @@ export const AI_AGENT_WORKFORCE_BY_LANG: Record<
         badge: 'IA 6 REDES SOCIAIS',
         name: 'Agente Social e Prova Visual Local',
         summary:
-          'Cria postagens de obras concluidas, roteiros curtos e ofertas de $69 no Instagram, Facebook, Google Business, YouTube Shorts, TikTok e LinkedIn.',
+          'Cria postagens de obras concluídas, roteiros curtos e ofertas de $69 no Instagram, Facebook, Google Business, YouTube Shorts, TikTok e LinkedIn.',
         voiceScript:
-          'O agente de redes sociais gera postagens localizadas e roteiros curtos para seis plataformas com a sua marca, sempre passando pela fila de aprovacao.',
+          'O agente de redes sociais gera postagens localizadas e roteiros curtos para seis plataformas com a sua marca, sempre passando pela fila de aprovação.',
         href: '/admin',
         cta: 'Rodar Campanha Social',
       },
       {
         id: 'email-automation',
         badge: 'E-MAIL E INBOX IA',
-        name: 'Agente de Sequencias e Caixa de Entrada',
+        name: 'Agente de Sequências e Caixa de Entrada',
         summary:
-          'Automatiza follow-ups em 48h, renovacoes Comfort Club e respostas prioritarias conectadas ao seu SMTP ou Resend.',
+          'Automatiza follow-ups em 48h, renovações Comfort Club e respostas prioritárias conectadas ao seu SMTP ou Resend.',
         voiceScript:
-          'Ao vincular seu SMTP ou Resend no Cofre, o agente prepara sequencias de orcamento e respostas rapidas na sua fila de aprovacao em um clique.',
+          'Ao vincular seu SMTP ou Resend no Cofre, o agente prepara sequências de orçamento e respostas rápidas na sua fila de aprovação em um clique.',
         href: '/admin',
         cta: 'Abrir Central E-mail IA',
       },
       {
         id: 'verbal-pdf-autofill',
         badge: 'DOCUMENTOS POR VOZ IA',
-        name: 'Agente PDF Preenchivel por Voz',
+        name: 'Agente PDF Preenchível por Voz',
         summary:
-          'Fale nome do cliente, endereco, capacidade e concessionaria para preencher todos os 5 PDFs AcroForm em PT, ES ou EN.',
+          'Fale nome do cliente, endereço, capacidade e concessionária para preencher todos os 5 PDFs AcroForm em PT, ES ou EN.',
         voiceScript:
-          'Na central de downloads basta falar uma frase em voz alta e a inteligencia artificial preenche os cinco PDFs editaveis no seu idioma e com a sua marca.',
+          'Na central de downloads basta falar uma frase em voz alta e a inteligência artificial preenche os cinco PDFs editáveis no seu idioma e com a sua marca.',
         href: '/downloads',
         cta: 'Testar PDFs por Voz',
       },
       {
         id: 'field-fault-ai',
-        badge: 'ASSISTENTE TECNICO IA',
+        badge: 'ASSISTENTE TÉCNICO IA',
         name: 'Assistente OEM e Falhas EPA 2026 A2L',
         summary:
-          'Diagnostico rapido de codigos, sensores R-454B / R-32 e leitura por voz maos livres para tecnicos no sotao.',
+          'Diagnóstico rápido de códigos, sensores R-454B / R-32 e leitura por voz mãos livres para técnicos no sótão.',
         voiceScript:
-          'Os tecnicos digitam o modelo ou codigo de erro no tablet para receber instrucoes de reparo e ouvir o passo a passo por voz sem largar as ferramentas.',
+          'Os técnicos digitam o modelo ou código de erro no tablet para receber instruções de reparo e ouvir o passo a passo por voz sem largar as ferramentas.',
         href: '/tech',
-        cta: 'Abrir Tablet Tecnico IA',
+        cta: 'Abrir Tablet Técnico IA',
       },
       {
         id: 'weather-maintenance',
-        badge: 'CLIMA E RETENCAO IA',
+        badge: 'CLIMA E RETENÇÃO IA',
         name: 'Agente Onda de Calor NOAA e Comfort Club',
         summary:
-          'Monitora clima NOAA em Orlando para ativar alertas de calor acima de 90F, protetores de surto e revisoes semestrais.',
+          'Monitora clima NOAA em Orlando para ativar alertas de calor acima de 90F, protetores de surto e revisões semestrais.',
         voiceScript:
-          'O agente climatico acompanha os dados NOAA de Orlando para priorizar emergencias em ondas de calor e programar revisoes Comfort Club a cada seis meses.',
+          'O agente climático acompanha os dados NOAA de Orlando para priorizar emergências em ondas de calor e programar revisões Comfort Club a cada seis meses.',
         href: '/admin',
-        cta: 'Ver Gatilhos Climaticos',
+        cta: 'Ver Gatilhos Climáticos',
       },
     ],
   },
