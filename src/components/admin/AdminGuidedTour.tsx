@@ -12,10 +12,12 @@ import {
   PhoneCall,
   Share2,
   ShieldCheck,
+  Volume2,
   Wand2,
   X,
 } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
+import { speakWithAvaVoice, stopAvaVoice } from '@/lib/voice/client-player';
 import type { UiLang } from '@/lib/i18n/dictionaries';
 
 export type GuidedTourTab = 'operations' | 'automation' | 'nfc' | 'brand' | 'vault';
@@ -339,13 +341,26 @@ export function AdminGuidedTour({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
-        >
-          <X className="h-3.5 w-3.5" /> {copy.closeBtn}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void speakWithAvaVoice(`${step.headline}. ${step.description}`, lang)}
+            className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
+          >
+            <Volume2 className="h-3.5 w-3.5 text-sky-300" />
+            {lang === 'es' ? 'Escuchar Paso' : lang === 'pt' ? 'Ouvir Passo' : 'Listen to Step'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              stopAvaVoice();
+              onClose();
+            }}
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+          >
+            <X className="h-3.5 w-3.5" /> {copy.closeBtn}
+          </button>
+        </div>
       </div>
 
       {/* Step Pills */}

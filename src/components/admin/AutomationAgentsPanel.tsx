@@ -12,9 +12,12 @@ import {
   Send,
   Share2,
   Sparkles,
+  Volume2,
+  VolumeX,
   Wand2,
 } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
+import { speakWithAvaVoice } from '@/lib/voice/client-player';
 import type { UiLang } from '@/lib/i18n/dictionaries';
 
 interface ChannelStatus {
@@ -174,6 +177,7 @@ export function AutomationAgentsPanel({
   const [homeownerName, setHomeownerName] = useState('Elena Vargas');
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [resultBanner, setResultBanner] = useState<string | null>(null);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
 
   const fetchStatus = async () => {
     const res = await fetch('/api/agents/automation');
@@ -214,6 +218,15 @@ export function AutomationAgentsPanel({
         const msg = `${label}: ${data.stagedCount} outbound draft(s) staged in Approval Queue (${lang.toUpperCase()}).`;
         setResultBanner(msg);
         onStaged(msg);
+        if (voiceEnabled) {
+          const spoken =
+            lang === 'es'
+              ? `${label} completado. ${data.stagedCount} borradores listos en la cola de aprobacion.`
+              : lang === 'pt'
+                ? `${label} concluido. ${data.stagedCount} rascunhos prontos na fila de aprovacao.`
+                : `${label} complete. ${data.stagedCount} drafts staged in your owner approval queue.`;
+          void speakWithAvaVoice(spoken, lang);
+        }
       } else {
         setResultBanner(data.error || `${label} failed`);
       }
@@ -236,13 +249,27 @@ export function AutomationAgentsPanel({
             <p className="mt-1 max-w-3xl text-sm text-slate-600">{copy.subtitle}</p>
           </div>
 
-          <button
-            type="button"
-            onClick={onSwitchToVault}
-            className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
-          >
-            <KeyRound className="h-3.5 w-3.5 text-sky-300" /> {copy.connectVaultBtn}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setVoiceEnabled((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-bold transition ${
+                voiceEnabled
+                  ? 'bg-glacial-500 text-white hover:bg-glacial-600'
+                  : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {voiceEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              {voiceEnabled ? 'Ava Voice: ON' : 'Ava Voice: OFF'}
+            </button>
+            <button
+              type="button"
+              onClick={onSwitchToVault}
+              className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+            >
+              <KeyRound className="h-3.5 w-3.5 text-sky-300" /> {copy.connectVaultBtn}
+            </button>
+          </div>
         </div>
 
         {/* Live Channel Linkage Matrix */}
