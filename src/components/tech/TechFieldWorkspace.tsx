@@ -9,10 +9,12 @@ import {
   MapPin,
   MessageSquare,
   RefreshCw,
+  Volume2,
   WifiOff,
   Wrench,
 } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
+import { speakWithAvaVoice } from '@/lib/voice/client-player';
 import {
   enqueueOfflineDiagnostic,
   flushQueuedDiagnostics,
@@ -45,7 +47,7 @@ interface FaultResult {
 }
 
 export function TechFieldWorkspace() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [jobs, setJobs] = useState<TechJob[]>([]);
   const [offlineCount, setOfflineCount] = useState(0);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
@@ -602,9 +604,23 @@ export function TechFieldWorkspace() {
               <span className="font-display text-sm font-bold text-slate-900">
                 {faultResult.matchedBrand}
               </span>
-              <span className="rounded-full bg-sky-100 px-3 py-0.5 font-mono text-xs font-bold text-sky-900">
-                {faultResult.faultCode}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    void speakWithAvaVoice(
+                      `${faultResult.matchedBrand} ${faultResult.faultCode}. ${faultResult.probableCause}. Steps: ${faultResult.checklistSteps.join('. ')}`,
+                      lang
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
+                >
+                  <Volume2 className="h-3.5 w-3.5 text-sky-300" /> Speak Fix Aloud
+                </button>
+                <span className="rounded-full bg-sky-100 px-3 py-0.5 font-mono text-xs font-bold text-sky-900">
+                  {faultResult.faultCode}
+                </span>
+              </div>
             </div>
             <p className="mt-2 text-xs text-slate-700">{faultResult.probableCause}</p>
             <ol className="mt-3 list-decimal space-y-1 pl-5 text-xs text-slate-800">

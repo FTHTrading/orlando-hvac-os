@@ -20,6 +20,7 @@ import { useBrand } from '@/components/BrandProvider';
 import { useI18n } from '@/components/I18nProvider';
 import { getSiteCopy } from '@/lib/i18n/site-copy';
 import { parseVerbalDocumentCommand } from '@/lib/voice/verbal-parser';
+import { speakWithAvaVoice } from '@/lib/voice/client-player';
 
 interface CatalogCard {
   slug: string;
@@ -132,31 +133,6 @@ export function DownloadsHub() {
   const [verbalCommand, setVerbalCommand] = useState('');
   const [listening, setListening] = useState(false);
 
-  const speakConfirmation = async (text: string, voiceLang: 'en' | 'es' | 'pt') => {
-    try {
-      const res = await fetch('/api/voice/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, lang: voiceLang }),
-      });
-      if (res.ok && typeof Audio !== 'undefined') {
-        const url = URL.createObjectURL(await res.blob());
-        const audio = new Audio(url);
-        audio.onended = () => URL.revokeObjectURL(url);
-        await audio.play().catch(() => undefined);
-        return;
-      }
-    } catch {
-      // Fallback below
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 0.98;
-      utter.lang = voiceLang === 'es' ? 'es-US' : voiceLang === 'pt' ? 'pt-BR' : 'en-US';
-      window.speechSynthesis.speak(utter);
-    }
-  };
-
   const applyVerbalTranscript = (transcript: string) => {
     const clean = transcript.trim();
     if (!clean) return;
@@ -172,7 +148,7 @@ export function DownloadsHub() {
     if (parsed.detectedLang !== lang) setLang(parsed.detectedLang);
     setAiAutofill(true);
     setStageNotice(parsed.summary);
-    void speakConfirmation(parsed.summary, parsed.detectedLang);
+    void speakWithAvaVoice(parsed.summary, parsed.detectedLang);
   };
 
   const handleSpeakFill = () => {
