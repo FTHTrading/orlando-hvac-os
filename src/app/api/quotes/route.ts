@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { buildGoodBetterBestQuotes, formatCents } from '@/lib/finance/money';
+import { buildFinancingPartnerPlans, buildGoodBetterBestQuotes, formatCents } from '@/lib/finance/money';
 import { calculateReplacementEnergyRoi } from '@/lib/finance/roi';
 
 const QuoteSchema = z.object({
@@ -47,9 +47,16 @@ export async function POST(request: Request) {
       formattedMonthly: formatCents(q.monthlyFinancingCents, parsed.language),
     }));
 
+    const financingPartners = buildFinancingPartnerPlans(bestQuote.netPriceCents).map((p) => ({
+      ...p,
+      monthlyPaymentCents: p.monthlyPaymentCents.toString(),
+      formattedMonthly: formatCents(p.monthlyPaymentCents, parsed.language),
+    }));
+
     return NextResponse.json({
       ok: true,
       quotes,
+      financingPartners,
       energyRoi: {
         currentSeer: parsed.currentSeer,
         newSeer2: '18.5',

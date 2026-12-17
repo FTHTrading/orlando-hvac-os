@@ -265,8 +265,8 @@ const STORE_PATH = path.join(DATA_DIR, 'hvac-os-store.json');
 const DEFAULT_PROMO_BANNER: PromoBannerRecord = {
   id: 'primary',
   headlineEn: '95F Heatwave AC Precision Tune-Up $69 | Up to 30% Federal Tax Credit + OUC/Duke Rebates',
-  headlineEs: 'Mantenimiento AC Ola de Calor 95F por $69 | Hasta 30% Credito Fiscal Federal + Reembolsos OUC/Duke',
-  headlinePt: 'Revisao AC Onda de Calor 95F por $69 | Ate 30% Credito Fiscal Federal + Descontos OUC/Duke',
+  headlineEs: 'Mantenimiento AC Ola de Calor 95F por $69 | Hasta 30% Crédito Fiscal Federal + Reembolsos OUC/Duke',
+  headlinePt: 'Revisão AC Onda de Calor 95F por $69 | Até 30% Crédito Fiscal Federal + Descontos OUC/Duke',
   ctaEn: 'Claim $69 Tune-Up',
   ctaEs: 'Reservar $69',
   ctaPt: 'Agendar $69',

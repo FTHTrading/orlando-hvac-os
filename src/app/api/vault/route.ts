@@ -5,7 +5,14 @@ import { getVaultKeyStatus } from '@/lib/vault/crypto';
 import { VAULT_PROVIDER_DEFINITIONS } from '@/lib/vault/providers';
 
 const VaultSaveSchema = z.object({
-  providerKey: z.enum(['telnyx', 'payments_financing', 'google_ecosystem', 'social_comms', 'weather_ai']),
+  providerKey: z.enum([
+    'telnyx',
+    'payments_financing',
+    'accounting_quickbooks',
+    'google_ecosystem',
+    'social_comms',
+    'weather_ai',
+  ]),
   values: z.record(z.string()),
 });
 

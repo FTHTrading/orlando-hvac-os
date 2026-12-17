@@ -140,9 +140,9 @@ export function parseVerbalDocumentCommand(
 
   const summary =
     detectedLang === 'es'
-      ? `Documentos prellenados por voz en Espanol${homeownerName ? ` para ${homeownerName}` : ''}${city ? ` en ${city}` : ''}. Todos los PDF estan listos para descargar.`
+      ? `Documentos prellenados por voz en Español${homeownerName ? ` para ${homeownerName}` : ''}${city ? ` en ${city}` : ''}. Todos los PDF están listos para descargar.`
       : detectedLang === 'pt'
-        ? `Documentos preenchidos por voz em Portugues${homeownerName ? ` para ${homeownerName}` : ''}${city ? ` em ${city}` : ''}. Todos os PDFs estao prontos para baixar.`
+        ? `Documentos preenchidos por voz em Português${homeownerName ? ` para ${homeownerName}` : ''}${city ? ` em ${city}` : ''}. Todos os PDFs estão prontos para baixar.`
         : `Voice fill applied in English${homeownerName ? ` for ${homeownerName}` : ''}${city ? ` in ${city}` : ''}. All five fillable PDFs are updated and ready to download.`;
 
   return {

@@ -136,6 +136,47 @@ function getRepairBaseCents(symptomCode: string): Cents {
   }
 }
 
+export interface FinancingPartnerPlan {
+  id: 'goodleap' | 'synchrony' | 'greensky';
+  partnerName: string;
+  planLabel: string;
+  termMonths: number;
+  aprBps: number;
+  monthlyPaymentCents: Cents;
+}
+
+/**
+ * Computes exact integer monthly payment plans for named consumer HVAC financing partners.
+ */
+export function buildFinancingPartnerPlans(principalCents: Cents): FinancingPartnerPlan[] {
+  return [
+    {
+      id: 'goodleap',
+      partnerName: 'GoodLeap',
+      planLabel: '10-Yr Low Monthly Fixed',
+      termMonths: 120,
+      aprBps: 799,
+      monthlyPaymentCents: calculateMonthlyPaymentCents(principalCents, 799n, 120),
+    },
+    {
+      id: 'synchrony',
+      partnerName: 'Synchrony HOME',
+      planLabel: '18-Mo Same-As-Cash Promo',
+      termMonths: 18,
+      aprBps: 0,
+      monthlyPaymentCents: calculateMonthlyPaymentCents(principalCents, 0n, 18),
+    },
+    {
+      id: 'greensky',
+      partnerName: 'GreenSky',
+      planLabel: '5-Yr Fast-Payoff Fixed',
+      termMonths: 60,
+      aprBps: 999,
+      monthlyPaymentCents: calculateMonthlyPaymentCents(principalCents, 999n, 60),
+    },
+  ];
+}
+
 /**
  * Generates Good / Better / Best integer-only pricing options tailored for Central Florida homes.
  */

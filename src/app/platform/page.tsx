@@ -13,6 +13,7 @@ import { OperatorSignupForm } from '@/components/platform/OperatorSignupForm';
 import { LiquidGlassHvacScene } from '@/components/three/LiquidGlassHvacScene';
 import { AppDownloadSection } from '@/components/AppDownloadSection';
 import { AiAgentWorkforceSection } from '@/components/platform/AiAgentWorkforceSection';
+import { StandardsAndMigrationProof } from '@/components/platform/StandardsAndMigrationProof';
 import { HvacRealWorldLifecycle } from '@/components/hvac/HvacRealWorldLifecycle';
 import { useI18n } from '@/components/I18nProvider';
 import { getSiteCopy } from '@/lib/i18n/site-copy';
@@ -143,6 +144,8 @@ export default function HvacUnykornPlatformPage() {
       <HvacRealWorldLifecycle />
 
       <LiveSystemTourGrid />
+
+      <StandardsAndMigrationProof />
 
       <OperatorPricingComparison
         selectedTier={calcState.selectedTier}

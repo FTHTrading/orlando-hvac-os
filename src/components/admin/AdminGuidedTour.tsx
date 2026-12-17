@@ -144,27 +144,27 @@ const TOUR_COPY: Record<
         id: 'brand',
         targetTab: 'brand',
         title: '1. Estudio de Marca',
-        headline: 'Identidad de Tu Empresa y Banner Trilingue en Vivo',
+        headline: 'Identidad de Tu Empresa y Banner Trilingüe en Vivo',
         description:
-          'Configura nombre comercial, licencia mecanica, telefono de despacho y zona una sola vez: cada pagina, pasaporte NFC y PDF rellenable adopta tu marca al instante.',
+          'Configura nombre comercial, licencia mecánica, teléfono de despacho y zona una sola vez: cada página, pasaporte NFC y PDF rellenable adopta tu marca al instante.',
         checklist: [
-          'Actualiza portada, encabezado, PDFs y borradores sociales automaticamente',
-          'Permite editar promociones estacionales en Ingles, Espanol y Portugues',
+          'Actualiza portada, encabezado, PDFs y borradores sociales automáticamente',
+          'Permite editar promociones estacionales en Inglés, Español y Portugués',
         ],
         jumpLabel: 'Abrir Estudio de Marca',
       },
       {
         id: 'vault',
         targetTab: 'vault',
-        title: '2. Telnyx 24/7 y Boveda API',
-        headline: 'Conecta Telnyx, Redes Sociales, Correo y Pagos en Un Lugar',
+        title: '2. Telnyx 24/7 y Bóveda API',
+        headline: 'Conecta Telnyx, Redes Sociales, QuickBooks, Correo y Pagos en Un Lugar',
         description:
-          'Guarda tu numero Telnyx, credenciales SMTP/Resend, Meta, YouTube, TikTok, LinkedIn, Google Business y Stripe cifrados con AES-256-GCM.',
+          'Guarda tu número Telnyx, credenciales SMTP/Resend, QuickBooks Online, GoodLeap/Synchrony/GreenSky, Meta, YouTube, TikTok, LinkedIn, Google Business y Stripe cifrados con AES-256-GCM.',
         checklist: [
-          'Prueba en vivo Telnyx, Stripe, Google y redes con un clic',
+          'Prueba en vivo Telnyx, Stripe, QuickBooks, Google y redes con un clic',
           'Protege tus llaves secretas sin exponerlas al navegador',
         ],
-        jumpLabel: 'Abrir Boveda de Conexiones',
+        jumpLabel: 'Abrir Bóveda de Conexiones',
       },
       {
         id: 'social',
@@ -172,10 +172,10 @@ const TOUR_COPY: Record<
         title: '3. Agentes IA de Redes Sociales',
         headline: 'Instagram, Facebook, Google Business, YouTube Shorts, TikTok y LinkedIn',
         description:
-          'Genera publicaciones locales, guiones de video corto y ofertas estacionales en los 6 canales sociales en Ingles, Espanol o Portugues.',
+          'Genera publicaciones locales, guiones de video corto y ofertas estacionales en los 6 canales sociales en Inglés, Español o Portugués.',
         checklist: [
-          'Destaca trabajos reales SEER2 y proteccion para olas de calor',
-          'Se conecta con tu Boveda o prepara borradores seguros al instante',
+          'Destaca trabajos reales SEER2 y protección para olas de calor',
+          'Se conecta con tu Bóveda o prepara borradores seguros al instante',
         ],
         jumpLabel: 'Ir al Centro IA Social y Correo',
       },
@@ -188,7 +188,7 @@ const TOUR_COPY: Record<
           'Con tu SMTP o Resend conectado, los agentes IA redactan seguimientos de cotizaciones y respuestas urgentes en EN / ES / PT.',
         checklist: [
           'Secuencia de 48 horas calibrada para emergencias de calor extremo',
-          'Todo envio pasa por la Cola de Aprobacion del Dueno antes de salir',
+          'Todo envío pasa por la Cola de Aprobación del Dueño antes de salir',
         ],
         jumpLabel: 'Probar Agentes de Correo',
       },
@@ -196,9 +196,9 @@ const TOUR_COPY: Record<
         id: 'docs',
         targetTab: 'automation',
         title: '5. Auto-Relleno IA de Documentos PDF',
-        headline: 'Todos los PDFs Prellenados en Espanol, Portugues o Ingles',
+        headline: 'Todos los PDFs Prellenados en Español, Portugués o Inglés',
         description:
-          'La IA llena propuestas Bueno/Mejor/Optimo, reportes EPA 2026 A2L, pasaportes de equipo y contratos Comfort Club listos para descargar o enviar.',
+          'La IA llena propuestas Bueno/Mejor/Óptimo, reportes EPA 2026 A2L, pasaportes de equipo y contratos Comfort Club listos para descargar o enviar.',
         checklist: [
           'Sincronizados con el idioma superior y tu encabezado de marca',
           'Todos los campos siguen editables en Chrome, Acrobat y celulares',
@@ -208,51 +208,51 @@ const TOUR_COPY: Record<
       {
         id: 'approvals',
         targetTab: 'operations',
-        title: '6. Cola de Aprobacion y Flota NFC',
-        headline: 'Automatizacion Total con Control de Aprobacion en 1 Clic',
+        title: '6. Cola de Aprobación y Flota NFC',
+        headline: 'Automatización Total con Control de Aprobación en 1 Clic',
         description:
-          'Revisa cada SMS Telnyx, publicacion social y correo antes de enviarse, y emite stickers fisicos NFC y QR para manejadoras.',
+          'Revisa cada SMS Telnyx, publicación social y correo antes de enviarse, y emite stickers físicos NFC y QR para manejadoras.',
         checklist: [
           'Visualiza canal, idioma, destinatario y texto exacto antes de aprobar',
-          'Administra etiquetas fisicas desde el Estudio NFC y QR',
+          'Administra etiquetas físicas desde el Estudio NFC y QR',
         ],
         jumpLabel: 'Ver Operaciones y Cola',
       },
     ],
   },
   pt: {
-    badge: 'Tour Guiado Interativo do Escritorio',
+    badge: 'Tour Guiado Interativo do Escritório',
     stepOf: 'Passo',
     closeBtn: 'Ocultar Tour',
     prevBtn: 'Anterior',
-    nextBtn: 'Proximo',
+    nextBtn: 'Próximo',
     finishBtn: 'Concluir Tour',
     steps: [
       {
         id: 'brand',
         targetTab: 'brand',
-        title: '1. Estudio de Marca',
-        headline: 'Identidade da Sua Empresa e Banner Trilingue ao Vivo',
+        title: '1. Estúdio de Marca',
+        headline: 'Identidade da Sua Empresa e Banner Trilíngue ao Vivo',
         description:
-          'Defina nome comercial, licenca mecanica, telefone de plantao e regiao uma vez — todo o site, NFC e PDFs preenchiveis atualizam automaticamente.',
+          'Defina nome comercial, licença mecânica, telefone de plantão e região uma vez — todo o site, NFC e PDFs preenchíveis atualizam automaticamente.',
         checklist: [
-          'Atualiza paginas, PDFs e rascunhos sociais com a sua marca',
-          'Banner promocional no topo editavel em Ingles, Espanhol e Portugues',
+          'Atualiza páginas, PDFs e rascunhos sociais com a sua marca',
+          'Banner promocional no topo editável em Inglês, Espanhol e Português',
         ],
-        jumpLabel: 'Abrir Estudio de Marca',
+        jumpLabel: 'Abrir Estúdio de Marca',
       },
       {
         id: 'vault',
         targetTab: 'vault',
         title: '2. Telnyx 24/7 e Cofre API',
-        headline: 'Conecte Telnyx, Redes Sociais, E-mail SMTP/Resend e Stripe',
+        headline: 'Conecte Telnyx, Redes Sociais, QuickBooks, E-mail e Pagamentos',
         description:
-          'Cadastre telefone Telnyx, SMTP/Resend, Meta, YouTube, TikTok, LinkedIn, Google Business e Stripe com criptografia AES-256-GCM.',
+          'Cadastre telefone Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky, SMTP/Resend, Meta, YouTube, TikTok, LinkedIn, Google Business e Stripe com criptografia AES-256-GCM.',
         checklist: [
-          'Teste real em 1 clique para Telnyx, Stripe, Google e Redes',
+          'Teste real em 1 clique para Telnyx, Stripe, QuickBooks, Google e Redes',
           'Credenciais protegidas sem expor chaves secretas no navegador',
         ],
-        jumpLabel: 'Abrir Cofre de Conexoes',
+        jumpLabel: 'Abrir Cofre de Conexões',
       },
       {
         id: 'social',
@@ -260,9 +260,9 @@ const TOUR_COPY: Record<
         title: '3. Agentes IA de Redes Sociais',
         headline: 'Instagram, Facebook, Google Business, YouTube Shorts, TikTok e LinkedIn',
         description:
-          'Gere posts locais, roteiros de video curto e ofertas sazonais nos 6 canais em Ingles, Espanhol ou Portugues.',
+          'Gere posts locais, roteiros de vídeo curto e ofertas sazonais nos 6 canais em Inglês, Espanhol ou Português.',
         checklist: [
-          'Conteudo tecnico focado em SEER2 e protecao no calor da Florida',
+          'Conteúdo técnico focado em SEER2 e proteção no calor da Flórida',
           'Conectado ao seu Cofre ou gerando rascunhos seguros imediatamente',
         ],
         jumpLabel: 'Ir para Social e E-mail IA',
@@ -271,12 +271,12 @@ const TOUR_COPY: Record<
         id: 'email',
         targetTab: 'automation',
         title: '4. E-mail Automatizado e Triagem IA',
-        headline: 'Sequencias Comfort Club e Respostas Prioritarias de Caixa de Entrada',
+        headline: 'Sequências Comfort Club e Respostas Prioritárias de Caixa de Entrada',
         description:
           'Com SMTP ou Resend conectado no Cofre, os agentes preparam follow-ups e respostas urgentes em EN / ES / PT.',
         checklist: [
-          'Cadencia de 48h ajustada para picos de calor acima de 95F',
-          'Nenhum envio sai sem o seu clique na Fila de Aprovacao',
+          'Cadência de 48h ajustada para picos de calor acima de 95F',
+          'Nenhum envio sai sem o seu clique na Fila de Aprovação',
         ],
         jumpLabel: 'Testar Agentes de E-mail',
       },
@@ -286,25 +286,25 @@ const TOUR_COPY: Record<
         title: '5. Preenchimento IA de Documentos PDF',
         headline: 'Todos os PDFs Preenchidos Automaticamente no Seu Idioma',
         description:
-          'A IA preenche propostas, relatorios EPA 2026 A2L, passaportes de equipamento e contratos Comfort Club prontos para baixar ou enviar.',
+          'A IA preenche propostas, relatórios EPA 2026 A2L, passaportes de equipamento e contratos Comfort Club prontos para baixar ou enviar.',
         checklist: [
           'Sincronizados com o seletor EN / ES / PT e sua Marca do topo',
-          'Campos 100% editaveis em Chrome, Acrobat e celular',
+          'Campos 100% editáveis em Chrome, Acrobat e celular',
         ],
         jumpLabel: 'Abrir Agente Documental',
       },
       {
         id: 'approvals',
         targetTab: 'operations',
-        title: '6. Fila de Aprovacao e Adesivos NFC',
-        headline: 'Velocidade Autonoma Total com Trava de Seguranca do Dono',
+        title: '6. Fila de Aprovação e Adesivos NFC',
+        headline: 'Velocidade Autônoma Total com Trava de Segurança do Dono',
         description:
-          'Confira cada SMS Telnyx, postagem social e e-mail em Operacoes antes de disparar, alem de emitir adesivos NFC e QR.',
+          'Confira cada SMS Telnyx, postagem social e e-mail em Operações antes de disparar, além de emitir adesivos NFC e QR.',
         checklist: [
-          'Visualize canal, idioma, destinatario e texto completo antes de aprovar',
-          'Emita etiquetas NFC fisicas na aba Estudio NFC e QR',
+          'Visualize canal, idioma, destinatário e texto completo antes de aprovar',
+          'Emita etiquetas NFC físicas na aba Estúdio NFC e QR',
         ],
-        jumpLabel: 'Ver Operacoes e Fila',
+        jumpLabel: 'Ver Operações e Fila',
       },
     ],
   },

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fan, FileDown, Moon, Nfc, Rocket, Shield, Smartphone, Sun, Wrench } from 'lucide-react';
@@ -9,27 +9,72 @@ import { useTheme } from './ThemeProvider';
 import { useBrand } from './BrandProvider';
 import type { UiLang } from '@/lib/i18n/dictionaries';
 
+const PLATFORM_BRAND_SUBTITLE: Record<UiLang, string> = {
+  en: 'Live White-Label Reference · hvac.unykorn.ai',
+  es: 'Referencia White-Label en Vivo · hvac.unykorn.ai',
+  pt: 'Referência White-Label ao Vivo · hvac.unykorn.ai',
+};
+
 export function AppHeader() {
   const pathname = usePathname();
   const { lang, setLang, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { brand } = useBrand();
+  const [navContext, setNavContext] = useState<{
+    isHomeownerQuery: boolean;
+    isPlatformRoot: boolean;
+  }>({
+    isHomeownerQuery: false,
+    isPlatformRoot: pathname === '/platform',
+  });
+
+  useEffect(() => {
+    const syncNavContext = () => {
+      if (typeof window === 'undefined') return;
+      const host = window.location.hostname.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const isHomeownerQuery = params.get('view') === 'homeowner';
+      const isWhiteLabelHost = host.startsWith('hvac.unykorn.ai');
+      const isPlatformRoot =
+        pathname === '/platform' ||
+        (pathname === '/' && isWhiteLabelHost && !isHomeownerQuery) ||
+        params.get('mode') === 'platform';
+      setNavContext({ isHomeownerQuery, isPlatformRoot });
+    };
+
+    syncNavContext();
+    const handleClick = () => {
+      window.setTimeout(syncNavContext, 40);
+    };
+    window.addEventListener('popstate', syncNavContext);
+    document.addEventListener('click', handleClick);
+    return () => {
+      window.removeEventListener('popstate', syncNavContext);
+      document.removeEventListener('click', handleClick);
+    };
+  }, [pathname]);
 
   const navItems = [
-    { href: '/', label: t.navHomeowner, icon: Fan },
-    { href: '/tech', label: t.navTech, icon: Wrench },
-    { href: '/admin', label: t.navAdmin, icon: Shield },
-    { href: '/downloads', label: t.navPdfs, icon: FileDown },
-    { href: '/tap/unit/UNIT-CLIMATE-01', label: t.navNfcDemo, icon: Nfc },
-    { href: '/platform', label: t.navContractors, icon: Rocket },
+    { href: '/?view=homeowner', id: 'homeowner', label: t.navHomeowner, icon: Fan },
+    { href: '/tech', id: 'tech', label: t.navTech, icon: Wrench },
+    { href: '/admin', id: 'admin', label: t.navAdmin, icon: Shield },
+    { href: '/downloads', id: 'downloads', label: t.navPdfs, icon: FileDown },
+    { href: '/tap/unit/UNIT-CLIMATE-01', id: 'tap', label: t.navNfcDemo, icon: Nfc },
+    { href: '/platform', id: 'platform', label: t.navContractors, icon: Rocket },
   ];
 
   const langs: UiLang[] = ['en', 'es', 'pt'];
 
+  const brandSubtitle = navContext.isPlatformRoot
+    ? PLATFORM_BRAND_SUBTITLE[lang]
+    : brand.tagline === '20+ Years of Greater Orlando Climate Mastery'
+      ? t.brandTagline
+      : brand.tagline || t.brandTagline;
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href={navContext.isPlatformRoot ? '/platform' : '/?view=homeowner'} className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-glacial-500 text-white shadow-sm">
             <Fan className="h-5 w-5" />
           </span>
@@ -38,9 +83,7 @@ export function AppHeader() {
               {brand.companyName || t.brandName}
             </div>
             <div className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              {brand.tagline === '20+ Years of Greater Orlando Climate Mastery'
-                ? t.brandTagline
-                : brand.tagline || t.brandTagline}
+              {brandSubtitle}
             </div>
           </div>
         </Link>
@@ -49,7 +92,11 @@ export function AppHeader() {
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
-              item.href === '/' ? pathname === '/' : pathname.startsWith(item.href.split('/').slice(0, 2).join('/'));
+              item.id === 'homeowner'
+                ? pathname === '/' && !navContext.isPlatformRoot
+                : item.id === 'platform'
+                  ? pathname === '/platform' || (pathname === '/' && navContext.isPlatformRoot)
+                  : pathname.startsWith(item.href.split('/').slice(0, 2).join('/'));
             return (
               <Link
                 key={item.href}

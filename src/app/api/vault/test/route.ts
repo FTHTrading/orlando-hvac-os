@@ -4,7 +4,14 @@ import { getDecryptedVaultValues, updateVaultTestResult } from '@/lib/db/reposit
 import { testProviderConnection } from '@/lib/vault/providers';
 
 const TestSchema = z.object({
-  providerKey: z.enum(['telnyx', 'payments_financing', 'google_ecosystem', 'social_comms', 'weather_ai']),
+  providerKey: z.enum([
+    'telnyx',
+    'payments_financing',
+    'accounting_quickbooks',
+    'google_ecosystem',
+    'social_comms',
+    'weather_ai',
+  ]),
 });
 
 export async function POST(request: Request) {
