@@ -8,7 +8,7 @@ const BrandUpdateSchema = z.object({
   shortName: z.string().min(2).max(40),
   tagline: z.string().min(4).max(160),
   licenseNumber: z.string().min(3).max(40),
-  dispatchPhone: z.string().min(7).max(30),
+  dispatchPhone: z.string().max(30),
   serviceRegion: z.string().min(3).max(120),
   googleReviewUrl: z.string().url(),
   financingPartner: z.string().min(2).max(80),

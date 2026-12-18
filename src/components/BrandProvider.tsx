@@ -24,7 +24,7 @@ const FALLBACK_BRAND: BrandProfileDto = {
   shortName: 'ClimateCraft',
   tagline: '20+ Years of Greater Orlando Climate Mastery',
   licenseNumber: 'FL-CAC1821904',
-  dispatchPhone: '+14075550199',
+  dispatchPhone: '',
   serviceRegion: 'Orange, Osceola & Seminole Counties',
   googleReviewUrl: 'https://g.page/r/climatecraftfl/review',
   financingPartner: 'Wisetack Consumer Financing',

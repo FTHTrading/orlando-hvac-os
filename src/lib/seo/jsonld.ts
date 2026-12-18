@@ -13,7 +13,6 @@ export function buildHvacBusinessJsonLd(baseUrl: string, submarket?: SubmarketPr
     '@type': 'HVACBusiness',
     name: 'Central Florida Climate Craft',
     url: submarket ? `${baseUrl}/service-areas/${submarket.slug}` : baseUrl,
-    telephone: '+1-407-555-0199',
     priceRange: '$$',
     areaServed,
     address: {
@@ -30,11 +29,6 @@ export function buildHvacBusinessJsonLd(baseUrl: string, submarket?: SubmarketPr
         closes: '23:59',
       },
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '418',
-    },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Central Florida HVAC Services',

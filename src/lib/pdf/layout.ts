@@ -9,6 +9,7 @@ import {
   StandardFonts,
   rgb,
 } from 'pdf-lib';
+import { formatSafeDispatchPhone } from '@/lib/brand/phone';
 
 export const PDF_COLORS = {
   slate900: rgb(15 / 255, 23 / 255, 42 / 255),
@@ -145,7 +146,9 @@ export function drawExecutiveHeader(
   });
 
   page.drawText(
-    asciiSafe(`${ctx.brand.licenseNumber}  |  24/7 Dispatch: ${ctx.brand.dispatchPhone}  |  ${ctx.brand.serviceRegion}`),
+    asciiSafe(
+      `${ctx.brand.licenseNumber}  |  24/7 Dispatch: ${formatSafeDispatchPhone(ctx.brand.dispatchPhone)}  |  ${ctx.brand.serviceRegion}`
+    ),
     {
       x: 78,
       y: height - 72,

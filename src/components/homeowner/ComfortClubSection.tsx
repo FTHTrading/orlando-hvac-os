@@ -106,7 +106,7 @@ export function ComfortClubSection() {
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+14075550140"
+              placeholder="(407) XXX-XXXX"
               className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
             />
             <input

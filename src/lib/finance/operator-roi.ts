@@ -60,7 +60,7 @@ export const OPERATOR_PLANS: OperatorPlanSpec[] = [
       'Google Play Store (TWA + Capacitor) Packaged Under Your Developer Account',
       'Trilingual Social Visual-Proof & Policy-Safe Google Review Velocity Agents',
       'Encrypted API Vault for Stripe, Financing, Meta Graph, Maps & Diagnostic AI',
-      'Priority Onboarding, PostgreSQL Dedicated Instance & 500 NFC Tags',
+      'Priority Onboarding, Dedicated Owned Database & 500 NFC Tags',
     ],
   },
 ];

@@ -162,7 +162,7 @@ export const PDF_I18N: Record<UiLang, PdfLangCopy> = {
     aiDefaults: {
       homeownerName: 'Valued Central FL Homeowner',
       propertyAddress: '9420 Narcoossee Rd, Lake Nona',
-      phone: '(407) 555-0148',
+      phone: '(407) 000-0148',
       techName: 'Carlos Mendez (Lead Master Tech)',
       epaCert: 'EPA-608-UNIV-84920',
       modelNumber: '25VNA848A003',
@@ -260,7 +260,7 @@ export const PDF_I18N: Record<UiLang, PdfLangCopy> = {
     aiDefaults: {
       homeownerName: 'Propietario Florida Central',
       propertyAddress: '9420 Narcoossee Rd, Lake Nona',
-      phone: '(407) 555-0148',
+      phone: '(407) 000-0148',
       techName: 'Carlos Méndez (Técnico Máster)',
       epaCert: 'EPA-608-UNIV-84920',
       modelNumber: '25VNA848A003',
@@ -358,7 +358,7 @@ export const PDF_I18N: Record<UiLang, PdfLangCopy> = {
     aiDefaults: {
       homeownerName: 'Cliente Flórida Central',
       propertyAddress: '9420 Narcoossee Rd, Lake Nona',
-      phone: '(407) 555-0148',
+      phone: '(407) 000-0148',
       techName: 'Carlos Méndez (Técnico Máster)',
       epaCert: 'EPA-608-UNIV-84920',
       modelNumber: '25VNA848A003',

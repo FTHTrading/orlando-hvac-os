@@ -16,6 +16,7 @@ import {
   getVaultKeyStatus,
 } from '@/lib/vault/crypto';
 import { VAULT_PROVIDER_DEFINITIONS, type VaultProviderKey } from '@/lib/vault/providers';
+import { isPlaceholderPhone } from '@/lib/brand/phone';
 
 export type LanguageCode = 'en' | 'es' | 'pt';
 export type JobStatus = 'confirmed' | 'assigned' | 'en_route' | 'on_site' | 'completed';
@@ -280,7 +281,7 @@ const DEFAULT_BRAND_PROFILE: BrandProfileRecord = {
   shortName: 'ClimateCraft',
   tagline: '20+ Years of Greater Orlando Climate Mastery',
   licenseNumber: 'FL-CAC1821904',
-  dispatchPhone: '+14075550199',
+  dispatchPhone: '',
   serviceRegion: 'Orange, Osceola & Seminole Counties',
   googleReviewUrl: 'https://g.page/r/climatecraftfl/review',
   financingPartner: 'Wisetack Consumer Financing',
@@ -1518,6 +1519,11 @@ export async function getAdminOverviewSnapshot(): Promise<{
 }
 
 export async function getBrandProfile(): Promise<BrandProfileRecord> {
+  const sanitizeBrand = (brand: BrandProfileRecord): BrandProfileRecord => ({
+    ...brand,
+    dispatchPhone: isPlaceholderPhone(brand.dispatchPhone) ? '' : brand.dispatchPhone,
+  });
+
   const pg = getPostgresDb();
   if (pg) {
     const rows = await pg
@@ -1526,14 +1532,14 @@ export async function getBrandProfile(): Promise<BrandProfileRecord> {
       .where(eq(schema.brandProfiles.id, 'primary'))
       .limit(1);
     if (rows[0]) {
-      return {
+      return sanitizeBrand({
         ...rows[0],
         updatedAt: rows[0].updatedAt.toISOString(),
-      };
+      });
     }
     return DEFAULT_BRAND_PROFILE;
   }
-  return readLocalStore().brandProfile;
+  return sanitizeBrand(readLocalStore().brandProfile);
 }
 
 export async function updateBrandProfile(
@@ -1659,7 +1665,7 @@ export async function loadWalkthroughSandbox(): Promise<{
 
   await createComfortClubMembership({
     homeownerName: 'Elena Rodriguez (Sandbox)',
-    phone: '+14075550142',
+    phone: '+14070000142',
     email: 'elena.sandbox@example.com',
     city: 'St. Cloud',
     zipCode: '34771',
@@ -1669,7 +1675,7 @@ export async function loadWalkthroughSandbox(): Promise<{
 
   const { job } = await createDispatchJob({
     homeownerName: 'Carlos Mendes (Sandbox)',
-    homeownerPhone: '+14075550188',
+    homeownerPhone: '+14070000188',
     preferredLanguage: 'pt',
     propertyAddress: '9420 Tavistock Lakes Blvd',
     city: 'Lake Nona',

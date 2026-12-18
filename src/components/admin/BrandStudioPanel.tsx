@@ -108,9 +108,9 @@ export function BrandStudioPanel() {
         <label className="text-xs font-semibold text-slate-700">
           24/7 Dispatch Phone (E.164)
           <input
-            required
             value={form.dispatchPhone}
             onChange={(e) => setForm({ ...form, dispatchPhone: e.target.value })}
+            placeholder="(407) XXX-XXXX"
             className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs"
           />
         </label>

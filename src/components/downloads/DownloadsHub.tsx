@@ -66,13 +66,13 @@ const AI_PANEL_COPY = {
     addressLabel: 'Street Address (Optional)',
     addressPlaceholder: '9420 Narcoossee Rd',
     phoneLabel: 'Phone (Optional)',
-    phonePlaceholder: '(407) 555-0148',
+    phonePlaceholder: '(407) XXX-XXXX',
     emailLabel: 'Recipient Email (For AI Send)',
     activeLanguageNote: 'All PDFs below automatically render in English with active Brand header.',
     speakFillBtn: 'Speak to Fill PDFs',
     speakListening: 'Listening...',
     verbalPlaceholder:
-      'Say or type: "Fill quote for Maria Silva at 9420 Narcoossee Rd Lake Nona 4 ton 12 SEER OUC 407-555-0148 in Spanish"',
+      'Say or type: "Fill quote for Maria Silva at 9420 Narcoossee Rd Lake Nona 4 ton 12 SEER OUC 407-000-0148 in Spanish"',
     applyVerbalBtn: 'Apply Voice / AI Fill',
   },
   es: {
@@ -84,13 +84,13 @@ const AI_PANEL_COPY = {
     addressLabel: 'Dirección (Opcional)',
     addressPlaceholder: '9420 Narcoossee Rd',
     phoneLabel: 'Teléfono (Opcional)',
-    phonePlaceholder: '(407) 555-0148',
+    phonePlaceholder: '(407) XXX-XXXX',
     emailLabel: 'Correo Destino (Envío IA)',
     activeLanguageNote: 'Todos los PDFs se generan en Español con tu Marca activa arriba.',
     speakFillBtn: 'Habla para Llenar PDFs',
     speakListening: 'Escuchando...',
     verbalPlaceholder:
-      'Di o escribe: "Llenar para María Silva en 9420 Narcoossee Rd Lake Nona 4 toneladas 12 SEER OUC 407-555-0148"',
+      'Di o escribe: "Llenar para María Silva en 9420 Narcoossee Rd Lake Nona 4 toneladas 12 SEER OUC 407-000-0148"',
     applyVerbalBtn: 'Aplicar Llenado por Voz',
   },
   pt: {
@@ -102,13 +102,13 @@ const AI_PANEL_COPY = {
     addressLabel: 'Endereço (Opcional)',
     addressPlaceholder: '9420 Narcoossee Rd',
     phoneLabel: 'Telefone (Opcional)',
-    phonePlaceholder: '(407) 555-0148',
+    phonePlaceholder: '(407) XXX-XXXX',
     emailLabel: 'E-mail Destino (Envio IA)',
     activeLanguageNote: 'Todos os PDFs são gerados em Português com sua Marca ativa no topo.',
     speakFillBtn: 'Fale para Preencher PDFs',
     speakListening: 'Ouvindo...',
     verbalPlaceholder:
-      'Fale ou digite: "Preencher para Maria Silva em 9420 Narcoossee Rd Lake Nona 4 toneladas 12 SEER OUC 407-555-0148"',
+      'Fale ou digite: "Preencher para Maria Silva em 9420 Narcoossee Rd Lake Nona 4 toneladas 12 SEER OUC 407-000-0148"',
     applyVerbalBtn: 'Aplicar Preenchimento por Voz',
   },
 } as const;
