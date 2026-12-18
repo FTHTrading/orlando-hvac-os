@@ -235,8 +235,8 @@ export function AdminCommandDesk() {
               event_type: 'call.hangup',
               payload: {
                 call_control_id: `cc-test-${Date.now()}`,
-                from: '+14075550133',
-                to: '+14075550199',
+                from: '+14070000133',
+                to: '+14070000199',
                 hangup_cause: 'no_answer',
               },
             },
@@ -246,8 +246,8 @@ export function AdminCommandDesk() {
               data: {
                 event_type: 'message.received',
                 payload: {
-                  from: { phone_number: '+14075550166' },
-                  to: [{ phone_number: '+14075550199' }],
+                  from: { phone_number: '+14070000166' },
+                  to: [{ phone_number: '+14070000199' }],
                   text: 'Hola, mi aire no enfria y hay agua goteando en el closet',
                 },
               },
@@ -256,8 +256,8 @@ export function AdminCommandDesk() {
               data: {
                 event_type: 'message.received',
                 payload: {
-                  from: { phone_number: '+14075550177' },
-                  to: [{ phone_number: '+14075550199' }],
+                  from: { phone_number: '+14070000177' },
+                  to: [{ phone_number: '+14070000199' }],
                   text: 'Ola, meu ar condicionado nao esta gelando, casa a 88 F com bebe',
                 },
               },

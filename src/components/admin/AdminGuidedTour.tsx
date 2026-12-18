@@ -71,7 +71,7 @@ const TOUR_COPY: Record<
         title: '2. Telnyx 24/7 & API Vault',
         headline: 'Plug In Telnyx Phone, Meta, Google, Email & Payment Keys',
         description:
-          'Enter your Telnyx 407/321/689 number, SMTP or Resend email credentials, Meta Graph, YouTube, TikTok, LinkedIn, Google Business, and Stripe keys once inside AES-256-GCM encrypted storage.',
+          'Enter your Telnyx 407/321/689 number, SMTP or Resend email credentials, Meta Graph, YouTube, TikTok, LinkedIn, Google Business, and Stripe keys once inside encrypted Connections Vault storage.',
         checklist: [
           '1-click live connection test checks Telnyx, Stripe, Google & Social APIs',
           'Never exposes raw secret keys back into the browser after saving',
@@ -159,7 +159,7 @@ const TOUR_COPY: Record<
         title: '2. Telnyx 24/7 y Bóveda API',
         headline: 'Conecta Telnyx, Redes Sociales, QuickBooks, Correo y Pagos en Un Lugar',
         description:
-          'Guarda tu número Telnyx, credenciales SMTP/Resend, QuickBooks Online, GoodLeap/Synchrony/GreenSky, Meta, YouTube, TikTok, LinkedIn, Google Business y Stripe cifrados con AES-256-GCM.',
+          'Guarda tu número Telnyx, credenciales SMTP/Resend, QuickBooks Online, GoodLeap/Synchrony/GreenSky, Meta, YouTube, TikTok, LinkedIn, Google Business y Stripe en la bóveda API cifrada.',
         checklist: [
           'Prueba en vivo Telnyx, Stripe, QuickBooks, Google y redes con un clic',
           'Protege tus llaves secretas sin exponerlas al navegador',
@@ -247,7 +247,7 @@ const TOUR_COPY: Record<
         title: '2. Telnyx 24/7 e Cofre API',
         headline: 'Conecte Telnyx, Redes Sociais, QuickBooks, E-mail e Pagamentos',
         description:
-          'Cadastre telefone Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky, SMTP/Resend, Meta, YouTube, TikTok, LinkedIn, Google Business e Stripe com criptografia AES-256-GCM.',
+          'Cadastre telefone Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky, SMTP/Resend, Meta, YouTube, TikTok, LinkedIn, Google Business e Stripe no cofre API criptografado.',
         checklist: [
           'Teste real em 1 clique para Telnyx, Stripe, QuickBooks, Google e Redes',
           'Credenciais protegidas sem expor chaves secretas no navegador',

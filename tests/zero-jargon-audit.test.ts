@@ -68,4 +68,49 @@ describe('Zero-Jargon & Zero-Emoji Facade Audit', () => {
       expect(content, `Emoji character found in ${file}`).not.toMatch(EMOJI_REGEX);
     }
   });
+
+  it('enforces zero 555 placeholder phones, zero fabricated reviews, and plain consumer/showcase copy', () => {
+    const noPlaceholderTargets = [
+      path.join(ROOT, 'src', 'components'),
+      path.join(ROOT, 'src', 'lib', 'i18n'),
+      path.join(ROOT, 'src', 'lib', 'seo'),
+      path.join(ROOT, 'src', 'lib', 'db', 'repository.ts'),
+      path.join(ROOT, 'src', 'lib', 'pdf'),
+      path.join(ROOT, 'src', 'app', 'page.tsx'),
+    ];
+    const phoneFiles = noPlaceholderTargets.flatMap((t) =>
+      fs.existsSync(t) && fs.statSync(t).isFile() ? [t] : collectFiles(t)
+    );
+    for (const file of phoneFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      expect(content, `Placeholder 555 phone found in ${file}`).not.toMatch(
+        /555[-.\s]?01\d\d|\b555-\d{4}\b/
+      );
+    }
+
+    const jsonLdSrc = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'seo', 'jsonld.ts'), 'utf8');
+    expect(jsonLdSrc).not.toContain('aggregateRating');
+
+    const consumerCopyTargets = [
+      path.join(ROOT, 'src', 'app', 'page.tsx'),
+      path.join(ROOT, 'src', 'components', 'homeowner'),
+      path.join(ROOT, 'src', 'components', 'platform'),
+      path.join(ROOT, 'src', 'components', 'admin', 'AdminGuidedTour.tsx'),
+      path.join(ROOT, 'src', 'components', 'admin', 'VaultConnectionsDrawer.tsx'),
+      path.join(ROOT, 'src', 'lib', 'i18n'),
+      path.join(ROOT, 'src', 'lib', 'finance', 'operator-roi.ts'),
+    ];
+    const copyFiles = consumerCopyTargets.flatMap((t) =>
+      fs.existsSync(t) && fs.statSync(t).isFile() ? [t] : collectFiles(t)
+    );
+    for (const file of copyFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const techTerm of [/\bPostgreSQL\b/i, /\bIndexedDB\b/i, /\bAES-256-GCM\b/i, /\bOSRM\b/]) {
+        expect(content, `Technical term ${techTerm} leaked into copy file ${file}`).not.toMatch(techTerm);
+      }
+    }
+
+    const homePage = fs.readFileSync(path.join(ROOT, 'src', 'app', 'page.tsx'), 'utf8');
+    expect(homePage).toContain('TrustProofStrip');
+  });
 });

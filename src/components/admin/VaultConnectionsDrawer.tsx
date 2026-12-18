@@ -111,7 +111,7 @@ export function VaultConnectionsDrawer() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
-            <KeyRound className="h-3.5 w-3.5 text-sky-300" /> Plug-and-Play API Vault (AES-256-GCM)
+            <KeyRound className="h-3.5 w-3.5 text-sky-300" /> Plug-and-Play Encrypted API Vault
           </span>
           <h2 className="mt-2 font-display text-xl font-bold text-slate-900">
             Connections & Keys Settings Vault

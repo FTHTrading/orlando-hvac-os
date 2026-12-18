@@ -506,7 +506,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
           badge: 'FIELD TECH MODE',
           cta: 'Open Field Tech Tablet',
           summary:
-            'Big-button GPS dispatch, superheat/subcooling/delta-T checklist, R-454B/R-32 EPA 608 logging with IndexedDB attic offline sync, and OEM fault lookup.',
+            'Big-button GPS dispatch, superheat/subcooling/delta-T checklist, R-454B/R-32 EPA 608 logging with offline attic sync, and OEM fault lookup.',
         },
         {
           href: '/admin',
@@ -514,7 +514,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
           badge: 'COMMAND CENTER',
           cta: 'Inspect Owner Command Desk',
           summary:
-            'Rebrand company name & license in 30 seconds, plug in Telnyx/Stripe/Maps keys via AES-256-GCM vault, monitor ZIP demand, and control the Hold Approval Queue.',
+            'Rebrand company name & license in 30 seconds, plug in Telnyx/Stripe/Maps keys via encrypted API Vault, monitor ZIP demand, and control the Hold Approval Queue.',
         },
         {
           href: '/tap/unit/UNIT-CLIMATE-01',
@@ -568,7 +568,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
         {
           capability: 'Customer Data & Outbound Control',
           legacy: 'Platform lock-in & generic auto-blasts',
-          hvacOs: 'Your own PostgreSQL + encrypted API Vault + Owner Approval Queue',
+          hvacOs: 'Dedicated owned database + encrypted API Vault + Owner Approval Queue',
         },
         {
           capability: 'Accounting & Bookkeeping Sync',
@@ -625,7 +625,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
             'Google Play Store (TWA + Capacitor) Packaged Under Your Developer Account',
             'Trilingual Social Visual-Proof & Policy-Safe Google Review Velocity Agents',
             'Encrypted API Vault for QuickBooks, GoodLeap, Synchrony, GreenSky, Stripe & Meta',
-            'Priority Onboarding, PostgreSQL Dedicated Instance & 500 NFC Tags',
+            'Priority Onboarding, Dedicated Owned Database & 500 NFC Tags',
           ],
         },
       },
@@ -650,7 +650,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
       emailLabel: 'Work Email',
       emailPlaceholder: 'jordan@sunshinestatehvac.com',
       phoneLabel: 'Mobile / Dispatch Phone',
-      phonePlaceholder: '+14075550175',
+      phonePlaceholder: '(407) XXX-XXXX',
       metroLabel: 'Primary Metro / Territory',
       zipLabel: 'Primary HQ ZIP Code',
       softwareLabel: 'Current Dispatch / CRM Software',
@@ -1130,7 +1130,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
           badge: 'CENTRO DE MANDO',
           cta: 'Inspeccionar Centro de Mando',
           summary:
-            'Personaliza marca y licencia en 30 segundos, conecta Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky y Stripe cifrados con AES-256-GCM.',
+            'Personaliza marca y licencia en 30 segundos, conecta Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky y Stripe en la bóveda cifrada.',
         },
         {
           href: '/tap/unit/UNIT-CLIMATE-01',
@@ -1184,7 +1184,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
         {
           capability: 'Control de Datos y Envíos',
           legacy: 'Plataforma cerrada y mensajes masivos sin control',
-          hvacOs: 'Tu propia base PostgreSQL + bóveda cifrada + cola de aprobación',
+          hvacOs: 'Tu propia base de datos dedicada + bóveda cifrada + cola de aprobación',
         },
         {
           capability: 'Sincronización Contable',
@@ -1241,7 +1241,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
             'Empaquetado Google Play Store (TWA + Capacitor) en tu propia cuenta',
             'Agentes trilingües de prueba visual y reseñas de Google sin riesgo',
             'Bóveda API cifrada para QuickBooks, GoodLeap, Synchrony, GreenSky, Stripe y Meta',
-            'Onboarding prioritario, instancia PostgreSQL dedicada y 500 tags NFC',
+            'Onboarding prioritario, base de datos dedicada y 500 tags NFC',
           ],
         },
       },
@@ -1266,7 +1266,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
       emailLabel: 'Correo Laboral',
       emailPlaceholder: 'jordan@sunshinestatehvac.com',
       phoneLabel: 'Teléfono Móvil / Despacho',
-      phonePlaceholder: '+14075550175',
+      phonePlaceholder: '(407) XXX-XXXX',
       metroLabel: 'Área Metropolitana / Territorio Principal',
       zipLabel: 'Código Postal HQ (ZIP)',
       softwareLabel: 'Software Actual de Despacho / CRM',
@@ -1738,7 +1738,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
           badge: 'MODO TÉCNICO',
           cta: 'Abrir Tablet do Técnico',
           summary:
-            'Roteamento GPS com botões grandes, checklist técnico, registro R-454B/R-32 offline com IndexedDB e assistente OEM de falhas.',
+            'Roteamento GPS com botões grandes, checklist técnico, registro R-454B/R-32 offline sem sinal e assistente OEM de falhas.',
         },
         {
           href: '/admin',
@@ -1746,7 +1746,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
           badge: 'CENTRAL DE MANDO',
           cta: 'Inspecionar Central do Dono',
           summary:
-            'Troque marca e licença em 30s, conecte Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky e Stripe criptografados AES-256-GCM.',
+            'Troque marca e licença em 30s, conecte Telnyx, QuickBooks Online, GoodLeap/Synchrony/GreenSky e Stripe no cofre API criptografado.',
         },
         {
           href: '/tap/unit/UNIT-CLIMATE-01',
@@ -1800,7 +1800,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
         {
           capability: 'Controle de Dados e Envios',
           legacy: 'Aprisionamento de dados e disparos sem filtro',
-          hvacOs: 'Seu próprio PostgreSQL + cofre API criptografado + fila de aprovação',
+          hvacOs: 'Seu próprio banco de dados dedicado + cofre API criptografado + fila de aprovação',
         },
         {
           capability: 'Sincronização Contábil',
@@ -1857,7 +1857,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
             'Pacote Google Play Store (TWA + Capacitor) na sua conta de publicador',
             'Agentes trilíngues de prova visual e avaliações no Google',
             'Cofre API criptografado para QuickBooks, GoodLeap, Synchrony, GreenSky, Stripe e Meta',
-            'Implantação prioritária, PostgreSQL dedicado e 500 etiquetas NFC',
+            'Implantação prioritária, banco de dados dedicado e 500 etiquetas NFC',
           ],
         },
       },
@@ -1882,7 +1882,7 @@ export const SITE_COPY: Record<UiLang, SiteCopy> = {
       emailLabel: 'E-mail Comercial',
       emailPlaceholder: 'jordan@sunshinestatehvac.com',
       phoneLabel: 'Celular / Telefone de Despacho',
-      phonePlaceholder: '+14075550175',
+      phonePlaceholder: '(407) XXX-XXXX',
       metroLabel: 'Região Metropolitana / Território',
       zipLabel: 'CEP / Código ZIP Principal',
       softwareLabel: 'Software Atual de Despacho / CRM',

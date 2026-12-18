@@ -20,6 +20,7 @@ import {
 } from '@/lib/finance/money';
 import { calculateReplacementEnergyRoi } from '@/lib/finance/roi';
 import { getPdfStrings } from './pdf-i18n';
+import { formatSafeDispatchPhone } from '@/lib/brand/phone';
 import type { UiLang } from '@/lib/i18n/dictionaries';
 
 export type PdfTemplateSlug =
@@ -965,7 +966,7 @@ async function buildEquipmentPassportPdf(options: PdfGenerationOptions): Promise
   });
   p1.drawText(
     asciiSafe(
-      `Tap the NFC sticker on your air handler or call ${options.brand.dispatchPhone} for 24/7 priority service.`
+      `Tap the NFC sticker on your air handler or call ${formatSafeDispatchPhone(options.brand.dispatchPhone)} for 24/7 priority service.`
     ),
     { x: 46, y: y - 35, size: 8.5, font: ctx.fontRegular, color: PDF_COLORS.slate700 }
   );
@@ -1182,7 +1183,7 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
   y = drawSectionHeading(ctx, p1, 36, y, 540, tr.operatorPlaybook.s2);
   const vaultSteps = [
     'VAULT_MASTER_KEY and AUTH_SESSION_SECRET (32+ chars) configured in host environment',
-    'PostgreSQL database connected and migrations 0001 + 0002 applied',
+    'Dedicated database connected and migrations 0001 + 0002 applied',
     'Telnyx 407/321/689 number, Messaging Profile, and Webhook Public Key tested OK',
     'Stripe Secret/Publishable Keys & Consumer Financing Partner verified in Vault',
     'Google Maps Routes API Key & Google Business Profile Location ID verified',
@@ -1243,7 +1244,7 @@ async function buildOperatorPlaybookPdf(options: PdfGenerationOptions): Promise<
     'Verified Telnyx missed-call text-back stages reply into Outbound Approval Queue',
     'Verified Google Business Profile policy-safe review invites (no tech-name quotas)',
     'Verified Android Digital Asset Links SHA-256 fingerprint in .well-known/assetlinks.json',
-    'Verified offline IndexedDB queue on Field Tech tablet (/tech) syncs back online',
+    'Verified offline storage queue on Field Tech tablet (/tech) syncs back online',
     'Confirmed Sandbox Walkthrough reset to clean production state prior to live launch',
   ];
   launchChecks.forEach((step, idx) => {

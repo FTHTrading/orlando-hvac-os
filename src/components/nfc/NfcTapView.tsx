@@ -162,7 +162,7 @@ export function NfcTapView({ tagType, tagId }: { tagType: string; tagId: string 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         homeownerName: 'Equipment Passport Homeowner',
-        homeownerPhone: '+14075550199',
+        homeownerPhone: '+14070000199',
         preferredLanguage: lang,
         propertyAddress: `${data.unit.city} NFC Unit ${data.unit.unitLabel}`,
         city: data.unit.city,

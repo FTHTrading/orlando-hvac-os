@@ -104,7 +104,7 @@ export const STANDARDS_PROOF_COPY: Record<
         code: 'EPA 608 + 2026 A2L',
         title: 'Offline Attic R-454B / R-32 Compliance',
         detail:
-          'IndexedDB attic offline cylinder recovery/charge logging paired with fillable EPA Section 608 PDFs.',
+          'Offline attic cylinder recovery/charge logging paired with fillable EPA Section 608 PDFs.',
       },
       {
         id: 'qbo_financing',
@@ -149,7 +149,7 @@ export const STANDARDS_PROOF_COPY: Record<
         id: 'nfc-epa',
         timestamp: '0:36–0:48',
         title: 'NFC Passports & Offline EPA 2026 Tablet',
-        summary: 'Indoor unit tap passports plus IndexedDB A2L logging in zero-signal attics.',
+        summary: 'Indoor unit tap passports plus offline A2L logging in zero-signal attics.',
         href: '/tap/unit/UNIT-CLIMATE-01',
         cta: 'Tap NFC Passport',
       },
@@ -247,7 +247,7 @@ export const STANDARDS_PROOF_COPY: Record<
         code: 'EPA 608 + 2026 A2L',
         title: 'Cumplimiento Offline R-454B / R-32',
         detail:
-          'Registro offline en áticos mediante IndexedDB para cilindros de recuperación/carga y PDFs rellenables EPA 608.',
+          'Registro offline sin señal en áticos para cilindros de recuperación/carga y PDFs rellenables EPA 608.',
       },
       {
         id: 'qbo_financing',
@@ -390,7 +390,7 @@ export const STANDARDS_PROOF_COPY: Record<
         code: 'EPA 608 + 2026 A2L',
         title: 'Conformidade Offline R-454B / R-32',
         detail:
-          'Registro offline no sótão via IndexedDB para cilindros de recolhimento/carga e PDFs preenchíveis EPA 608.',
+          'Registro offline sem sinal no sótão para cilindros de recolhimento/carga e PDFs preenchíveis EPA 608.',
       },
       {
         id: 'qbo_financing',

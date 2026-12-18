@@ -176,7 +176,7 @@ export function EmergencyTriageCard({
               required
               value={homeownerPhone}
               onChange={(e) => setHomeownerPhone(e.target.value)}
-              placeholder="+14075550192"
+              placeholder="(407) XXX-XXXX"
               className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-glacial-500"
             />
           </label>

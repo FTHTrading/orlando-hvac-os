@@ -6,6 +6,7 @@ import { Award, MapPin, PhoneCall, ShieldCheck, Smartphone } from 'lucide-react'
 import { useI18n } from '@/components/I18nProvider';
 import { useBrand } from '@/components/BrandProvider';
 import { EmergencyTriageCard } from '@/components/homeowner/EmergencyTriageCard';
+import { TrustProofStrip } from '@/components/homeowner/TrustProofStrip';
 import { QuoteBuilder } from '@/components/homeowner/QuoteBuilder';
 import { LiveDispatchTracker } from '@/components/homeowner/LiveDispatchTracker';
 import { ComfortClubSection } from '@/components/homeowner/ComfortClubSection';
@@ -115,6 +116,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <TrustProofStrip />
 
       <EmergencyTriageCard
         onDispatched={(res) => {
